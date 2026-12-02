@@ -133,14 +133,27 @@
 
 .royal-card {
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(37,99,160,.30), transparent 48%),
-    radial-gradient(ellipse at 50% 100%, rgba(14,165,233,.16), transparent 55%),
-    linear-gradient(145deg, #142C50 0%, #08172F 48%, #030B1B 100%);
-  border: 1px solid rgba(226,232,240,.65);
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(56, 130, 190, 0.16),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(25, 48, 78, 0.48) 0%,
+      rgba(8, 23, 47, 0.52) 50%,
+      rgba(3, 11, 27, 0.58) 100%
+    );
+
+  border: 1px solid rgba(226,232,240,.55);
+
   box-shadow:
-    0 25px 65px rgba(0,0,0,.75),
-    0 0 35px rgba(56,189,248,.22),
-    inset 0 0 35px rgba(125,211,252,.08);
+    0 25px 65px rgba(0,0,0,.55),
+    0 0 30px rgba(56,189,248,.12),
+    inset 0 0 25px rgba(125,211,252,.05);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .royal-frame {
