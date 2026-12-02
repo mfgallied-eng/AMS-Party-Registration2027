@@ -264,6 +264,32 @@
   transform: translateY(0) scale(1);
 }
 
+
+/* AMS 20 Years Logo Reveal */
+.ams-logo {
+  width: 145px;
+  max-width: 48%;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.65);
+  filter:
+    drop-shadow(0 0 12px rgba(125, 211, 252, 0.7))
+    drop-shadow(0 0 28px rgba(56, 189, 248, 0.45));
+  transition:
+    opacity 1s ease 0.35s,
+    transform 1.3s cubic-bezier(.22, 1, .36, 1) 0.35s,
+    filter 1s ease;
+}
+
+#opening-stage.is-opening .ams-logo {
+  opacity: 1;
+  transform: scale(1);
+  filter:
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 38px rgba(56, 189, 248, 0.75));
+}
+
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .card-door-left,
@@ -470,15 +496,28 @@
         
         <!-- Bright Ice Blue Radial Light Burst -->
         <div class="ice-light-burst absolute w-64 h-64 rounded-full pointer-events-none z-20"></div>
+        
+<!-- AMS 20 Years Logo revealed inside the card -->
+<div class="relative z-10 flex flex-col items-center text-center px-6">
+  <img
+    src="https://www.alliedmfg.co.th/wp-content/uploads/2026/11/b91eb945-7af8-4044-9fb8-9bdcc8e417be.png"
+    alt="AMS 20 Years"
+    class="ams-logo"
+  />
 
-        <!-- Glowing Core Text revealed inside the card -->
-        <div class="relative z-10 text-center px-6">
-          <p class="text-xs tracking-[0.35em] uppercase text-ice-300 mb-2 animate-pulse">Welcome To</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-[0.16em] text-white drop-shadow-[0_0_20px_rgba(56,189,248,0.9)]">
-            AMS 2027
-          </h2>
-          <p class="text-xs text-silver-200 tracking-[0.2em] uppercase mt-2">Preparing Guest Pass...</p>
-        </div>
+  <p class="text-xs tracking-[0.35em] uppercase text-ice-300 mt-4 mb-2 animate-pulse">
+    Welcome To
+  </p>
+
+  <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-[0.16em] text-white drop-shadow-[0_0_20px_rgba(56,189,248,0.9)]">
+    AMS 2027
+  </h2>
+
+  <p class="text-xs text-silver-200 tracking-[0.2em] uppercase mt-2">
+    Preparing Guest Pass...
+  </p>
+</div>
+
 
         <!-- Left & Right 3D Unfolding Card Doors -->
         <div class="absolute inset-0 flex pointer-events-none z-30">
