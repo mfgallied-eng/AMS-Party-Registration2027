@@ -968,6 +968,136 @@ height: auto;
     animation-duration: 11s;
   }
 }
+
+    
+/* =========================================================
+   AMS VIP CARD — MOBILE POSITION & TYPOGRAPHY FIX
+   PAGE 1 ONLY | ไม่กระทบหน้าอื่น
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  /* ขยับเนื้อหาหน้าแรกขึ้น */
+  #page-1 {
+    justify-content: flex-start !important;
+    padding-top: 12px !important;
+    padding-bottom: 8px !important;
+    overflow-y: auto !important;
+  }
+
+  #page-1 > div {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    transform: translateY(-5px);
+  }
+
+  /* ลดช่องว่างระหว่างป้าย VIP กับการ์ด */
+  #page-1 .mb-4 {
+    margin-bottom: 10px !important;
+  }
+
+  /* จัดตำแหน่งการ์ด */
+  #page-1 .perspective-stage {
+    width: 100% !important;
+    max-width: 340px !important;
+    flex-shrink: 0;
+  }
+
+  /* ลด Padding ภายในการ์ด */
+  #tilt-card {
+    padding: 16px !important;
+  }
+
+  /* ขยับหัวการ์ดขึ้น */
+  #tilt-card > .relative.z-10.text-center.mt-3 {
+    margin-top: 2px !important;
+  }
+
+  /* ปรับพื้นที่โลโก้ */
+  #tilt-card > .relative.z-10.flex.flex-col.items-center.mt-1 {
+    margin-top: 0 !important;
+  }
+
+  #tilt-card .royal-logo-halo {
+    width: 150px !important;
+    height: 105px !important;
+  }
+
+  #tilt-card .relative.w-44.h-32 {
+    height: 112px !important;
+  }
+
+  #tilt-card img {
+    width: 128px !important;
+    height: 100px !important;
+  }
+
+  /* ปรับหัวข้อ NEW YEAR */
+  #tilt-card h1 {
+    font-size: 25px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* ปรับ PARTY */
+  #tilt-card .font-display.text-2xl {
+    font-size: 21px !important;
+  }
+
+  /* ปรับปี 2027 */
+  #tilt-card .font-display.text-5xl {
+    font-size: 42px !important;
+    line-height: 1.1 !important;
+  }
+
+  /* ลดระยะห่างหัวข้อหลัก */
+  #tilt-card > .relative.z-10.text-center.my-auto {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+  }
+
+  /* ขยับส่วน THE NIGHT'S SIGNATURE ขึ้น */
+  #tilt-card > .relative.z-10.text-center.mb-8 {
+    margin-bottom: 8px !important;
+  }
+
+  /* ปุ่ม OPEN INVITATION */
+  #page-1 .mt-7 {
+    margin-top: 14px !important;
+  }
+
+  #page-1 button#btn-open-invitation {
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+  }
+}
+
+/* มือถือจอเล็กมาก */
+@media (max-width: 380px) {
+  #page-1 {
+    padding-top: 6px !important;
+  }
+
+  #page-1 .perspective-stage {
+    max-width: 315px !important;
+  }
+
+  #tilt-card {
+    padding: 13px !important;
+  }
+
+  #tilt-card h1 {
+    font-size: 23px !important;
+  }
+
+  #tilt-card .font-display.text-5xl {
+    font-size: 38px !important;
+  }
+
+  #page-1 > div {
+    transform: translateY(-3px);
+  }
+}
+
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
