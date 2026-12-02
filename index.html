@@ -1307,25 +1307,45 @@ function triggerIceSparkleBurst() {
       }
     }
 
-    // Page 1 -> Page 2 (Card Opening Animation) -> Page 3 (Registration)
-    const btnOpenInvitation = document.getElementById('btn-open-invitation');
-    const openingStage = document.getElementById('opening-stage');
+    
+// Page 1 -> Page 2 (Card Opening Animation) -> Page 3 (Registration)
+const btnOpenInvitation = document.getElementById('btn-open-invitation');
+const openingStage = document.getElementById('opening-stage');
 
-    btnOpenInvitation.addEventListener('click', () => {
-      btnOpenInvitation.disabled = true;
-      switchPage(2);
+let isOpeningInvitation = false;
 
-      // Start 3D Unfold + Ice Blue Burst shortly after transition begins
+function openInvitation() {
+  // ป้องกันการแตะซ้ำ
+  if (isOpeningInvitation) return;
+
+  isOpeningInvitation = true;
+  btnOpenInvitation.disabled = true;
+
+  // รีเซ็ตสถานะประตูก่อนเริ่ม
+  openingStage.classList.remove('is-opening');
+
+  // เปลี่ยนไปหน้าเปิดประตู
+  switchPage(2);
+
+  // เริ่ม Animation หลังจากหน้า 2 แสดงผล
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
       setTimeout(() => {
         openingStage.classList.add('is-opening');
         triggerIceSparkleBurst();
       }, 250);
-
-      // Cinematic transition into Registration Form (Page 3)
-      setTimeout(() => {
-        switchPage(3);
-      }, 3000);
     });
+  });
+
+  // ไปหน้าลงทะเบียนหลัง Animation จบ
+  setTimeout(() => {
+    switchPage(3);
+  }, 3000);
+}
+
+// รองรับทั้งเมาส์และการแตะหน้าจอ
+btnOpenInvitation.addEventListener('click', openInvitation);
+
 
     /**
      * ============================================================================
