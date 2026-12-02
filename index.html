@@ -646,142 +646,193 @@ height: auto;
       to { transform: rotate(360deg); }
     }
 
-    
+
 /* =========================================================
-   AMS PEARL WHITE VIP CARD — PAGE 1 ONLY
-   Pearl White + Royal Blue + Metallic Silver
+   AMS PEARL WHITE ROYAL VIP — PLATINUM EDITION
+   PAGE 1 ONLY | Pearl White + Royal Blue + Platinum Silver
    ========================================================= */
 
+/* 1. Premium Pearl Surface */
 #tilt-card.royal-card {
+  position: relative;
+  isolation: isolate;
   background:
     radial-gradient(
-      ellipse at 50% 30%,
+      ellipse at 50% 15%,
       rgba(255,255,255,1) 0%,
-      rgba(255,255,255,.96) 42%,
-      transparent 75%
+      rgba(255,255,255,.98) 28%,
+      rgba(241,246,253,.85) 58%,
+      transparent 78%
     ),
     radial-gradient(
-      circle at 10% 10%,
-      rgba(191,219,254,.35),
-      transparent 35%
+      ellipse at 0% 100%,
+      rgba(96,165,250,.20),
+      transparent 48%
     ),
     radial-gradient(
-      circle at 90% 90%,
-      rgba(203,213,225,.40),
-      transparent 40%
+      ellipse at 100% 0%,
+      rgba(203,213,225,.42),
+      transparent 45%
     ),
     linear-gradient(
       145deg,
       #FFFFFF 0%,
-      #F8FAFC 42%,
-      #E9EFF7 75%,
+      #F8FAFC 30%,
+      #E9EFF8 68%,
       #FFFFFF 100%
     );
 
-  border: 1px solid #CBD5E1;
+  border: 1px solid rgba(255,255,255,.98);
 
   box-shadow:
-    0 28px 65px rgba(0,0,0,.42),
-    0 0 25px rgba(96,165,250,.18),
-    inset 0 2px 3px rgba(255,255,255,1),
-    inset 0 -2px 12px rgba(148,163,184,.18);
+    0 30px 70px rgba(0,0,0,.42),
+    0 0 35px rgba(96,165,250,.24),
+    0 0 0 1px rgba(203,213,225,.85),
+    inset 0 2px 5px rgba(255,255,255,1),
+    inset 0 -8px 22px rgba(100,116,139,.13);
 }
 
-/* Double Metallic Frame */
+/* 2. Fine Pearl Pattern */
+#tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    repeating-radial-gradient(
+      ellipse at 50% 48%,
+      transparent 0px,
+      transparent 12px,
+      rgba(37,99,235,.035) 13px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      125deg,
+      rgba(148,163,184,.025) 0px,
+      rgba(148,163,184,.025) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+
+  opacity: .75;
+}
+
+/* 3. Platinum Light Reflection */
+#tilt-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -75%;
+  width: 60%;
+  height: 180%;
+  pointer-events: none;
+  z-index: 2;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,.10) 25%,
+    rgba(255,255,255,.75) 48%,
+    rgba(191,219,254,.30) 58%,
+    transparent 100%
+  );
+
+  transform: rotate(25deg);
+  animation: vipPlatinumReflection 10s ease-in-out infinite;
+}
+
+@keyframes vipPlatinumReflection {
+  0%, 35% {
+    left: -75%;
+    opacity: 0;
+  }
+  48% {
+    opacity: .85;
+  }
+  75%, 100% {
+    left: 140%;
+    opacity: 0;
+  }
+}
+
+/* 4. Platinum Double Frame */
 #tilt-card .royal-frame {
-  border: 1px solid rgba(37,99,235,.55);
+  inset: 12px;
+  border: 1px solid rgba(148,163,184,.78);
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 3;
+
   box-shadow:
-    0 0 0 3px rgba(255,255,255,.85),
-    0 0 0 4px rgba(148,163,184,.55),
-    inset 0 0 15px rgba(148,163,184,.12);
+    0 0 0 2px rgba(255,255,255,.95),
+    0 0 0 3px rgba(148,163,184,.32),
+    inset 0 0 20px rgba(148,163,184,.12);
 }
 
 #tilt-card .royal-frame::before {
-  border-color: rgba(148,163,184,.38);
+  inset: 6px;
+  border: 1px solid rgba(37,99,235,.22);
+  border-radius: 16px;
 }
 
-/* Luxury Silver & Blue Corners */
+/* 5. Metallic Corner Details */
 #tilt-card .royal-corner {
-  border-color: #2563EB;
-  opacity: .9;
-  filter: drop-shadow(0 0 3px rgba(37,99,235,.2));
+  width: 45px;
+  height: 45px;
+  border-color: #64748B;
+  opacity: .95;
+  z-index: 4;
+
+  filter:
+    drop-shadow(0 1px 2px rgba(255,255,255,.95))
+    drop-shadow(0 0 5px rgba(37,99,235,.22));
 }
 
-/* Silver Blue Sparkles */
-#tilt-card .royal-star {
-  color: #94A3B8;
-  text-shadow:
-    0 0 5px rgba(255,255,255,.95),
-    0 0 12px rgba(96,165,250,.65);
+#tilt-card .royal-corner.tl,
+#tilt-card .royal-corner.tr {
+  top: 18px;
 }
 
-/* AMS Logo Spotlight */
-#tilt-card .royal-logo-halo {
-  border-color: rgba(96,165,250,.45);
-
-  background: radial-gradient(
-    ellipse,
-    rgba(255,255,255,.95) 0%,
-    rgba(191,219,254,.45) 40%,
-    rgba(147,197,253,.20) 60%,
-    transparent 78%
-  );
-
-  filter: blur(4px);
-
-  box-shadow:
-    0 0 22px rgba(96,165,250,.30),
-    0 0 45px rgba(148,163,184,.25),
-    inset 0 0 20px rgba(255,255,255,.8);
+#tilt-card .royal-corner.bl,
+#tilt-card .royal-corner.br {
+  bottom: 18px;
 }
 
-/* Metallic Divider */
-#tilt-card .royal-divider {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #94A3B8,
-    #2563EB,
-    #CBD5E1,
-    #94A3B8,
-    transparent
-  );
-
-  box-shadow: 0 0 8px rgba(96,165,250,.25);
-}
-
-/* Blue Diamond */
-#tilt-card .royal-diamond {
-  background: linear-gradient(135deg,#60A5FA,#1E40AF);
-  box-shadow: 0 0 8px rgba(96,165,250,.45);
-}
-
-/* Main Title — Metallic Navy */
+/* 6. Royal Blue Metallic Main Title */
 #tilt-card .text-silver-metallic {
   background: linear-gradient(
-    135deg,
-    #0F172A 0%,
-    #334155 35%,
-    #1D4ED8 65%,
-    #64748B 85%,
-    #0F172A 100%
+    115deg,
+    #1E293B 0%,
+    #64748B 18%,
+    #1D4ED8 38%,
+    #0F2D70 52%,
+    #64748B 70%,
+    #1E3A8A 88%,
+    #334155 100%
   );
 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 
-  text-shadow: 0 2px 8px rgba(148,163,184,.15);
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.95))
+    drop-shadow(0 2px 2px rgba(30,64,175,.18));
 }
 
-/* Ice Blue Text → Royal Blue */
+/* 7. Blue Typography */
 #tilt-card .text-ice-glow {
-  color: #1D4ED8;
+  color: #1E40AF;
   text-shadow:
-    0 1px 2px rgba(148,163,184,.25),
+    0 1px 0 #FFFFFF,
+    0 2px 3px rgba(30,64,175,.14),
     0 0 12px rgba(96,165,250,.18);
 }
 
-/* Override White & Light Text */
+/* 8. White Card Text Correction */
 #tilt-card .text-white {
   color: #172554;
 }
@@ -799,61 +850,113 @@ height: auto;
   color: #64748B;
 }
 
-/* Refined Text Shadow */
 #tilt-card .royal-title-glow {
-  text-shadow: 0 2px 5px rgba(148,163,184,.22);
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.95),
+    0 2px 5px rgba(100,116,139,.20);
 }
 
-/* Pearl Silver Shimmer */
+/* 9. AMS Logo Spotlight */
+#tilt-card .royal-logo-halo {
+  width: 195px;
+  height: 135px;
+  border: 1px solid rgba(148,163,184,.48);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255,255,255,1) 0%,
+    rgba(219,234,254,.68) 38%,
+    rgba(191,219,254,.25) 62%,
+    transparent 82%
+  );
+
+  box-shadow:
+    0 0 28px rgba(96,165,250,.30),
+    0 0 55px rgba(148,163,184,.22),
+    inset 0 0 28px rgba(255,255,255,.95);
+}
+
+/* Logo Silver & Blue Depth */
+#tilt-card img {
+  filter:
+    drop-shadow(0 2px 2px rgba(15,23,42,.18))
+    drop-shadow(0 0 12px rgba(255,255,255,.95))
+    drop-shadow(0 0 22px rgba(96,165,250,.42));
+}
+
+/* 10. Platinum Divider */
+#tilt-card .royal-divider {
+  height: 1.5px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #CBD5E1,
+    #64748B,
+    #2563EB,
+    #94A3B8,
+    #CBD5E1,
+    transparent
+  );
+
+  box-shadow:
+    0 0 6px rgba(96,165,250,.24),
+    0 1px 2px rgba(255,255,255,.95);
+}
+
+/* 11. Diamond Ornament */
+#tilt-card .royal-diamond {
+  width: 7px;
+  height: 7px;
+
+  background: linear-gradient(
+    135deg,
+    #FFFFFF,
+    #93C5FD 45%,
+    #1E40AF
+  );
+
+  border: 1px solid rgba(255,255,255,.95);
+
+  box-shadow:
+    0 0 5px rgba(37,99,235,.42),
+    0 0 12px rgba(96,165,250,.28);
+}
+
+/* 12. Elegant Silver Stars */
+#tilt-card .royal-star {
+  color: #64748B;
+  z-index: 4;
+
+  text-shadow:
+    0 0 5px rgba(255,255,255,1),
+    0 0 10px rgba(96,165,250,.60);
+}
+
+/* 13. Soft Platinum Shimmer */
 #tilt-card .card-shimmer {
+  z-index: 2;
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255,255,255,.55) 40%,
-    rgba(191,219,254,.22) 50%,
-    rgba(255,255,255,.55) 60%,
+    rgba(255,255,255,.45) 42%,
+    rgba(191,219,254,.24) 50%,
+    rgba(255,255,255,.45) 58%,
     transparent 80%
   );
 
   background-size: 200% 100%;
 }
 
-    /* =========================================
-   MOBILE RESPONSIVE — PAGE 1
-   ========================================= */
-
+/* 14. Mobile Adjustment — Page 1 Only */
 @media (max-width: 640px) {
-
-  #page-1 {
-    padding: 12px 16px;
+  #tilt-card .royal-frame {
+    inset: 10px;
   }
 
-  #page-1 > div {
-    gap: 12px;
-    justify-content: center;
-  }
-
-  /* VIP Tag */
-  #page-1 > div > div:first-child {
-    margin-bottom: 0;
-    padding: 6px 13px;
-  }
-
-  /* Card Size */
-  #tilt-card {
-    padding: 18px !important;
-    border-radius: 24px;
-  }
-
-  #page-1 .perspective-stage {
-    width: min(100%, 340px);
-    aspect-ratio: 3 / 4.1;
-  }
-
-  /* Logo Area */
-  #tilt-card .relative.w-44 {
-    width: 155px;
-    height: 112px;
+  #tilt-card .royal-corner {
+    width: 34px;
+    height: 34px;
   }
 
   #tilt-card .royal-logo-halo {
@@ -861,58 +964,10 @@ height: auto;
     height: 110px;
   }
 
-  #tilt-card img {
-    max-width: 100%;
-  }
-
-  /* Main Event Title */
-  #tilt-card h1 {
-    font-size: clamp(23px, 7vw, 29px);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-  }
-
-  #tilt-card .font-display.text-2xl {
-    font-size: 21px;
-    letter-spacing: 0.16em;
-  }
-
-  /* 2027 */
-  #tilt-card .font-display.text-5xl {
-    font-size: clamp(38px, 12vw, 48px);
-    letter-spacing: 0.15em;
-  }
-
-  /* Theme */
-  #tilt-card h2 {
-    letter-spacing: 0.08em;
-  }
-
-
-  /* Reduce excess vertical spacing */
- #tilt-card .relative.z-10.text-center.mb-8 {
-  margin-bottom: 12px;
-  transform: translateY(-12px);
-}
-
-  #tilt-card .relative.z-10.text-center.my-auto {
-    margin-top: 8px;
-    margin-bottom: 8px;
-  }
-
-  /* Open Button */
-  #page-1 > div > div:last-child {
-    margin-top: 4px;
-    width: 100%;
-    max-width: 300px;
-  }
-
-  #btn-open-invitation {
-    padding-top: 14px;
-    padding-bottom: 14px;
+  #tilt-card::after {
+    animation-duration: 11s;
   }
 }
-    
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
