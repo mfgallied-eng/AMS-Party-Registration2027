@@ -1215,8 +1215,8 @@ function triggerIceSparkleBurst() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.isIce
-  ? `rgba(37, 99, 235, ${p.alpha})`
-  : `rgba(226, 232, 240, ${p.alpha})`;
+  ? `rgba(0, 110, 255, ${Math.max(p.alpha, 0.75)})`
+  : `rgba(220, 225, 235, ${Math.max(p.alpha, 0.75)})`;
         ctx.fill();
       }
 
@@ -1238,12 +1238,16 @@ function triggerIceSparkleBurst() {
         ctx.globalAlpha = b.life;
 
         // วาดวงกลมแสง
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = b.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#38BDF8';
-        ctx.fill();
+ctx.beginPath();
+ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+ctx.fillStyle = b.color;
+
+ctx.shadowBlur = p.isIce ? 12 : 8;
+ctx.shadowColor = p.isIce
+  ? 'rgba(0, 110, 255, 0.9)'
+  : 'rgba(220, 225, 235, 0.9)';
+
+ctx.fill();
 
         // Premium 4-point diamond sparkle
         if (b.r > 3) {
