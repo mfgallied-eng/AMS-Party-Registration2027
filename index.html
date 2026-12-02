@@ -888,10 +888,12 @@ height: auto;
     letter-spacing: 0.08em;
   }
 
+
   /* Reduce excess vertical spacing */
-  #tilt-card .relative.z-10.text-center.mb-8 {
-    margin-bottom: 12px;
-  }
+ #tilt-card .relative.z-10.text-center.mb-8 {
+  margin-bottom: 12px;
+  transform: translateY(-12px);
+}
 
   #tilt-card .relative.z-10.text-center.my-auto {
     margin-top: 8px;
@@ -1086,24 +1088,7 @@ height: auto;
           <div class="card-door-right w-1/2 h-full rounded-r-3xl card-glass-surface border-l border-ice-300/40 flex items-center justify-start pl-2">
             <div class="w-1 h-16 rounded-full bg-gradient-to-b from-transparent via-ice-300 to-transparent opacity-80"></div>
           </div>
-
         </div>
-        
-        <!-- Left & Right 3D Unfolding Card Doors -->
-<div class="absolute inset-0 flex pointer-events-none z-30">
-
-  <!-- Left Leaf -->
-  <div class="card-door-left w-1/2 h-full rounded-l-3xl card-glass-surface border-r border-ice-300/40 flex items-center justify-end pr-2">
-    <div class="w-1 h-16 rounded-full bg-gradient-to-b from-transparent via-ice-300 to-transparent opacity-80"></div>
-  </div>
-
-  <!-- Right Leaf -->
-  <div class="card-door-right w-1/2 h-full rounded-r-3xl card-glass-surface border-l border-ice-300/40 flex items-center justify-start pl-2">
-    <div class="w-1 h-16 rounded-full bg-gradient-to-b from-transparent via-ice-300 to-transparent opacity-80"></div>
-  </div>
-
-</div>
-
       </div>
     </section>
 
