@@ -215,13 +215,13 @@
 }
 
 /* Opening motion */
-.is-opening .card-door-left {
+#opening-stage.is-opening .card-door-left {
   transform: rotateY(-155deg) scale(.96);
   opacity: .08;
   filter: brightness(1.8);
 }
 
-.is-opening .card-door-right {
+#opening-stage.is-opening .card-door-right {
   transform: rotateY(155deg) scale(.96);
   opacity: .08;
   filter: brightness(1.8);
@@ -267,9 +267,9 @@
 /* AMS 20 Years Logo Reveal */
 .ams-logo {
   display: block;
-  width: 180px;
-  max-width: 75%;
-  height: auto;
+  width: 260px;
+max-width: 90%;
+height: auto;
   min-height: 40px;
   object-fit: contain;
   opacity: 0;
@@ -953,7 +953,7 @@ function triggerIceSparkleBurst() {
       // Cinematic transition into Registration Form (Page 3)
       setTimeout(() => {
         switchPage(3);
-      }, 2800);
+      }, 4500);
     });
 
     /**
