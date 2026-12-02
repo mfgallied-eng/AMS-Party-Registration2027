@@ -418,17 +418,41 @@
   filter: brightness(1.8);
 }
 
-/* Mobile Safari rendering support */
+/* Mobile Door Opening Support */
 @media (max-width: 768px) {
+
   #opening-stage {
-    perspective: 1100px;
-    -webkit-perspective: 1100px;
+    perspective: none;
+    -webkit-perspective: none;
+    overflow: visible;
   }
 
   .card-door-left,
   .card-door-right {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    transition:
+      transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 1.5s ease,
+      filter 1.5s ease;
+    -webkit-transition:
+      -webkit-transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 1.5s ease,
+      filter 1.5s ease;
+  }
+
+  /* เปิดประตูด้านซ้าย */
+  #opening-stage.is-opening .card-door-left {
+    transform: translateX(-105%);
+    -webkit-transform: translateX(-105%);
+    opacity: 0;
+  }
+
+  /* เปิดประตูด้านขวา */
+  #opening-stage.is-opening .card-door-right {
+    transform: translateX(105%);
+    -webkit-transform: translateX(105%);
+    opacity: 0;
   }
 }
 
@@ -1242,10 +1266,8 @@ ctx.beginPath();
 ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
 ctx.fillStyle = b.color;
 
-ctx.shadowBlur = p.isIce ? 12 : 8;
-ctx.shadowColor = p.isIce
-  ? 'rgba(0, 110, 255, 0.9)'
-  : 'rgba(220, 225, 235, 0.9)';
+ctx.shadowBlur = 12;
+ctx.shadowColor = b.color;
 
 ctx.fill();
 
