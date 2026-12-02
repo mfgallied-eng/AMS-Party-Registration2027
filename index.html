@@ -459,9 +459,9 @@
   }
 
   /* ลดแสงขาวไม่ให้บดบังภาพด้านหลัง */
-  #opening-stage.is-opening .ice-light-burst {
-    opacity: 1 !important;
-  }
+#opening-stage.is-opening .ice-light-burst {
+  opacity: 0.4 !important;
+}
 }
     
 /* Brighter Ice Blue Light Burst */
@@ -1071,44 +1071,23 @@ height: auto;
     <section id="page-2" class="screen-view">
       <div id="opening-stage" class="perspective-stage relative w-full max-w-[350px] aspect-[3/4.1] flex items-center justify-center">
         
-        <!-- Bright Ice Blue Radial Light Burst -->
+               <!-- Ice Blue Light Burst -->
         <div class="ice-light-burst absolute w-64 h-64 rounded-full pointer-events-none z-20"></div>
 
-        <!-- INNER REVEAL CONTENT -->
-<div class="opening-reveal absolute inset-0 z-10 flex flex-col items-center justify-center text-center rounded-3xl overflow-hidden
-            bg-gradient-to-br from-white via-slate-100 to-blue-100
-            border border-sky-200/70 shadow-[0_0_45px_rgba(125,211,252,0.35)]">
+        <!-- Left & Right 3D Card Doors -->
+        <div class="absolute inset-0 flex pointer-events-none z-30">
 
-  <div class="absolute inset-3 rounded-2xl border border-blue-300/50"></div>
+          <!-- Left Leaf -->
+          <div class="card-door-left w-1/2 h-full rounded-l-3xl card-glass-surface border-r border-ice-300/40 flex items-center justify-end pr-2">
+            <div class="w-1 h-16 rounded-full bg-gradient-to-b from-transparent via-ice-300 to-transparent opacity-80"></div>
+          </div>
 
-  <div class="relative z-10 flex flex-col items-center px-4">
+          <!-- Right Leaf -->
+          <div class="card-door-right w-1/2 h-full rounded-r-3xl card-glass-surface border-l border-ice-300/40 flex items-center justify-start pl-2">
+            <div class="w-1 h-16 rounded-full bg-gradient-to-b from-transparent via-ice-300 to-transparent opacity-80"></div>
+          </div>
 
-    <img
-      src="https://www.alliedmfg.co.th/wp-content/uploads/2026/11/b91eb945-7af8-4044-9fb8-9bdcc8e417be.png"
-      alt="AMS 20 Years"
-      class="ams-logo"
-    />
-
-    <div class="w-28 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent my-5"></div>
-
-    <p class="text-blue-600 text-[10px] tracking-[0.35em] font-semibold">
-      ALLIED MANUFACTURING SERVICE
-    </p>
-
-    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-blue-900 mt-3 tracking-wider">
-      NEW YEAR PARTY
-    </h2>
-
-    <h1 class="font-display text-5xl font-extrabold text-blue-700 mt-2 tracking-widest">
-      2027
-    </h1>
-
-    <p class="text-blue-500 text-xs tracking-[0.25em] mt-5 font-semibold">
-      NIGHT OF SHINING BLUE
-    </p>
-
-  </div>
-</div>
+        </div>
         
         <!-- Left & Right 3D Unfolding Card Doors -->
 <div class="absolute inset-0 flex pointer-events-none z-30">
