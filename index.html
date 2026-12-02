@@ -1131,7 +1131,7 @@ height: auto;
         vx: (Math.random() - 0.5) * 0.25,
         vy: -Math.random() * 0.35 - 0.1,
         alpha: Math.random() * 0.6 + 0.2,
-        isIce: Math.random() > 0.45
+        isIce: Math.random() > 0.5
       });
     }
 
@@ -1214,9 +1214,9 @@ function triggerIceSparkleBurst() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.isIce 
-          ? `rgba(125, 211, 252, ${p.alpha})` 
-          : `rgba(248, 250, 252, ${p.alpha})`;
+        ctx.fillStyle = p.isIce
+  ? `rgba(37, 99, 235, ${p.alpha})`
+  : `rgba(226, 232, 240, ${p.alpha})`;
         ctx.fill();
       }
 
