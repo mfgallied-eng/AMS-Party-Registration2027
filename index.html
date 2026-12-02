@@ -523,6 +523,151 @@ height: auto;
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+    
+/* ==========================================
+   ROYAL ICE BLUE - LUXURY INVITATION 2027
+   VISUAL UPGRADE ONLY
+========================================== */
+
+/* Brighter Royal Blue Background */
+.royal-card {
+  background:
+    radial-gradient(
+      ellipse at 50% 32%,
+      rgba(96, 190, 255, .42),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(56, 189, 248, .28),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #245A91 0%,
+      #153E70 42%,
+      #0B2850 75%,
+      #071B38 100%
+    );
+
+  border: 1.5px solid rgba(224,242,254,.85);
+
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.45),
+    0 0 35px rgba(56,189,248,.35),
+    inset 0 0 35px rgba(186,230,253,.16),
+    inset 0 1px 2px rgba(255,255,255,.65);
+}
+
+/* Brighter Double Frame */
+.royal-frame {
+  border: 1px solid rgba(224,242,254,.78);
+  box-shadow:
+    inset 0 0 15px rgba(125,211,252,.12);
+}
+
+.royal-frame::before {
+  border-color: rgba(186,230,253,.55);
+}
+
+/* Elegant Silver Corners */
+.royal-corner {
+  border-color: #E0F2FE;
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 5px rgba(125,211,252,.9))
+    drop-shadow(0 0 12px rgba(255,255,255,.4));
+}
+
+/* Logo Halo */
+.royal-logo-halo {
+  width: 190px;
+  height: 135px;
+
+  border: 1.5px solid rgba(224,242,254,.65);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255,255,255,.16),
+      rgba(125,211,252,.10) 55%,
+      transparent 75%
+    );
+
+  box-shadow:
+    0 0 25px rgba(125,211,252,.35),
+    inset 0 0 25px rgba(255,255,255,.15);
+}
+
+/* Logo Highlight */
+#tilt-card img[alt="AMS 20 Years"] {
+  filter:
+    brightness(1.18)
+    contrast(1.12)
+    drop-shadow(0 0 10px rgba(255,255,255,.85))
+    drop-shadow(0 0 24px rgba(96,190,255,.85));
+}
+
+/* Main Typography */
+.royal-title-glow {
+  text-shadow:
+    0 2px 3px rgba(0,0,0,.55),
+    0 0 15px rgba(186,230,253,.45),
+    0 0 28px rgba(125,211,252,.25);
+}
+
+/* Silver Divider */
+.royal-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #CBD5E1,
+    #FFFFFF,
+    #7DD3FC,
+    #FFFFFF,
+    #CBD5E1,
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(186,230,253,.75);
+}
+
+/* Diamond Decorations */
+.royal-diamond {
+  background: linear-gradient(
+    135deg,
+    #FFFFFF,
+    #7DD3FC,
+    #CBD5E1
+  );
+
+  box-shadow:
+    0 0 8px #FFFFFF,
+    0 0 16px #38BDF8;
+}
+
+/* Brighter Shimmer */
+.card-shimmer {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255,255,255,.12) 40%,
+    rgba(255,255,255,.25) 50%,
+    rgba(125,211,252,.16) 60%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+}
+
+/* More visible stars */
+.royal-star {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 8px #FFFFFF,
+    0 0 18px #38BDF8,
+    0 0 28px #38BDF8;
+}
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
@@ -585,22 +730,43 @@ height: auto;
   </div>
 </div>
 
-<!-- AMS Logo -->
+
+<!-- AMS 20 YEARS PREMIUM LOGO -->
 <div class="relative z-10 flex flex-col items-center mt-1">
 
-  <div class="relative w-44 h-32 flex items-center justify-center">
+  <div class="relative w-48 h-32 flex items-center justify-center">
 
-    <div class="royal-logo-halo"></div>
+    <!-- Outer Halo -->
+    <div class="royal-logo-halo absolute"></div>
 
-    <div class="absolute w-32 h-24 rounded-full bg-sky-400/15 blur-2xl"></div>
+    <!-- Soft Light -->
+    <div class="absolute w-40 h-28 rounded-full bg-sky-300/20 blur-2xl"></div>
 
+    <!-- Logo -->
     <img
       src="https://www.alliedmfg.co.th/wp-content/uploads/2026/11/b91eb945-7af8-4044-9fb8-9bdcc8e417be.png"
       alt="AMS 20 Years"
-      class="relative z-10 w-36 h-28 object-contain drop-shadow-[0_0_16px_rgba(125,211,252,0.75)]"
+      class="relative z-10 w-40 h-28 object-contain"
     />
 
   </div>
+
+  <!-- Anniversary Caption -->
+  <div class="flex items-center gap-2 mt-1">
+    <div class="w-7 h-px bg-sky-200/80"></div>
+
+    <div class="royal-diamond"></div>
+
+    <span class="text-[9px] tracking-[0.28em] text-white font-semibold">
+      CELEBRATING EXCELLENCE
+    </span>
+
+    <div class="royal-diamond"></div>
+
+    <div class="w-7 h-px bg-sky-200/80"></div>
+  </div>
+
+</div>
 
   <div class="flex items-center gap-2 mt-1">
     <div class="w-8 h-px bg-slate-400/60"></div>
