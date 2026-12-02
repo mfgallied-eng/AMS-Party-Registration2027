@@ -132,96 +132,114 @@
 /* ROYAL GALA — PREMIUM DECORATION */
 
 .royal-card {
+  position: relative;
+  isolation: isolate;
   background:
-    radial-gradient(
-      ellipse at 50% 30%,
-      rgba(56, 130, 190, 0.16),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      rgba(25, 48, 78, 0.48) 0%,
-      rgba(8, 23, 47, 0.52) 50%,
-      rgba(3, 11, 27, 0.58) 100%
-    );
-
-  border: 1px solid rgba(226,232,240,.55);
-
+    radial-gradient(ellipse at 50% 25%, rgba(56, 189, 248, .20) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 78%, rgba(29, 78, 216, .18) 0%, transparent 54%),
+    linear-gradient(145deg,
+      rgba(18, 48, 98, .58) 0%,
+      rgba(7, 24, 57, .48) 48%,
+      rgba(3, 11, 31, .58) 100%);
+  border: 1px solid rgba(186, 230, 253, .72);
   box-shadow:
-    0 25px 65px rgba(0,0,0,.55),
-    0 0 30px rgba(56,189,248,.12),
-    inset 0 0 25px rgba(125,211,252,.05);
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+    0 28px 70px rgba(0, 0, 0, .62),
+    0 0 22px rgba(56, 189, 248, .22),
+    0 0 58px rgba(37, 99, 235, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .30),
+    inset 0 0 34px rgba(125, 211, 252, .07);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
 }
 
+/* Inner crystal frame */
 .royal-frame {
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(203,213,225,.48);
+  border: 1px solid rgba(191, 219, 254, .52);
   border-radius: 20px;
   pointer-events: none;
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, .10),
+    inset 0 0 12px rgba(56, 189, 248, .05);
 }
 
 .royal-frame::before {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(125,211,252,.24);
+  border: 1px solid rgba(125, 211, 252, .20);
   border-radius: 15px;
 }
 
+/* Refined luminous corners */
 .royal-corner {
   position: absolute;
-  width: 48px;
-  height: 48px;
-  border-color: #A5DFFF;
-  opacity: .85;
-  filter: drop-shadow(0 0 5px rgba(56,189,248,.65));
+  width: 38px;
+  height: 38px;
+  border-color: #BAE6FD;
+  opacity: .78;
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, .62));
 }
 
 .royal-corner.tl {
   top: 15px; left: 15px;
-  border-top: 2px solid;
-  border-left: 2px solid;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
 }
 
 .royal-corner.tr {
   top: 15px; right: 15px;
-  border-top: 2px solid;
-  border-right: 2px solid;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
 }
 
 .royal-corner.bl {
   bottom: 15px; left: 15px;
-  border-bottom: 2px solid;
-  border-left: 2px solid;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
 }
 
 .royal-corner.br {
   bottom: 15px; right: 15px;
-  border-bottom: 2px solid;
-  border-right: 2px solid;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
 }
 
+/* Sparse starlight accents */
 .royal-star {
   position: absolute;
-  color: #E0F2FE;
-  text-shadow: 0 0 8px #38BDF8, 0 0 18px #38BDF8;
+  color: #F0F9FF;
+  text-shadow:
+    0 0 6px rgba(186, 230, 253, .95),
+    0 0 16px rgba(56, 189, 248, .72);
   pointer-events: none;
 }
 
+/* Soft spotlight behind the AMS logo */
 .royal-logo-halo {
   position: absolute;
-  width: 175px;
-  height: 125px;
-  border: 1px solid rgba(125,211,252,.32);
+  width: 184px;
+  height: 128px;
+  border: 1px solid rgba(186, 230, 253, .38);
   border-radius: 50%;
   transform: rotate(-12deg);
   box-shadow:
-    0 0 20px rgba(56,189,248,.12),
-    inset 0 0 20px rgba(56,189,248,.10);
+    0 0 18px rgba(56, 189, 248, .20),
+    0 0 42px rgba(37, 99, 235, .14),
+    inset 0 0 22px rgba(125, 211, 252, .12);
+  animation: logoHaloPulse 5.5s ease-in-out infinite;
+}
+
+@keyframes logoHaloPulse {
+  0%, 100% {
+    opacity: .72;
+    transform: rotate(-12deg) scale(.98);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1.035);
+  }
 }
 
 .royal-divider {
@@ -230,26 +248,26 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(148,163,184,.75),
+    rgba(148, 190, 226, .55),
     #7DD3FC,
-    rgba(148,163,184,.75),
+    rgba(148, 190, 226, .55),
     transparent
   );
-  box-shadow: 0 0 8px rgba(56,189,248,.45);
+  box-shadow: 0 0 9px rgba(56, 189, 248, .40);
 }
 
 .royal-title-glow {
   text-shadow:
-    0 2px 2px rgba(0,0,0,.5),
-    0 0 18px rgba(125,211,252,.25);
+    0 2px 3px rgba(0, 0, 0, .58),
+    0 0 12px rgba(125, 211, 252, .22);
 }
 
 .royal-diamond {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   transform: rotate(45deg);
-  background: #CBD5E1;
-  box-shadow: 0 0 10px #7DD3FC;
+  background: #E0F2FE;
+  box-shadow: 0 0 9px rgba(125, 211, 252, .82);
 }
 
     /* Subtle Shimmer Sweep on Card */
@@ -259,13 +277,13 @@
       background: linear-gradient(
         115deg,
         transparent 20%,
-        rgba(255, 255, 255, 0.08) 40%,
-        rgba(125, 211, 252, 0.18) 50%,
-        rgba(255, 255, 255, 0.08) 60%,
+        rgba(255, 255, 255, 0.045) 40%,
+        rgba(125, 211, 252, 0.10) 50%,
+        rgba(255, 255, 255, 0.045) 60%,
         transparent 80%
       );
       background-size: 200% 100%;
-      animation: shimmerSweep 5s infinite linear;
+      animation: shimmerSweep 7s infinite linear;
       pointer-events: none;
     }
 
