@@ -1411,12 +1411,12 @@ height: auto;
 
           <div class="my-3.5 border-t border-dashed border-silver-400/25"></div>
 
-          <div class="flex items-center justify-between text-[11px] text-silver-400 px-1">
-            <span>PASS ID: <strong id="display-reg-id" class="text-silver-200 font-mono">AMS27-000</strong></span>
-            <span class="text-ice-400 font-medium flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-ice-400"></span> CONFIRMED
-            </span>
-          </div>
+          <div class="flex items-center justify-center text-[13px] text-ice-400 font-medium">
+  <span class="flex items-center justify-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-ice-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]"></span>
+    CONFIRMED
+  </span>
+</div>
         </div>
 
         <p class="text-xs text-silver-300/80 leading-relaxed mb-2">
@@ -1754,7 +1754,6 @@ btnOpenInvitation.addEventListener('click', openInvitation);
     function renderSuccessPage(data) {
       document.getElementById('display-guest-name').textContent = data.fullName;
       document.getElementById('display-guest-company').textContent = data.company;
-      document.getElementById('display-reg-id').textContent = data.regId || 'AMS27-VIP';
 
       // Inject Animated SVG Checkmark
       const checkmarkContainer = document.getElementById('checkmark-container');
