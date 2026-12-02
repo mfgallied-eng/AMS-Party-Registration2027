@@ -1292,6 +1292,112 @@ height: auto;
   }
 }
 
+    
+/* =========================================================
+   AMS VIP CONFIRMATION — PEARL WHITE EDITION
+   PAGE 4 ONLY | Does not affect registration logic
+   ========================================================= */
+
+#page-4 {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#page-4 .confirmation-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 94dvh;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 28px;
+  padding: 28px 24px;
+  color: #172554;
+
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(219,234,254,.85),
+      transparent 48%),
+    linear-gradient(145deg,
+      #FFFFFF 0%,
+      #F8FAFC 55%,
+      #EAF2FF 100%);
+
+  border: 1px solid rgba(255,255,255,.95);
+
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.35),
+    0 0 35px rgba(96,165,250,.22),
+    inset 0 1px 0 #FFFFFF;
+}
+
+#page-4 .confirmation-frame {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(148,163,184,.45);
+  border-radius: 21px;
+  pointer-events: none;
+}
+
+#page-4 .confirmation-title {
+  color: #173D83;
+  text-shadow: 0 2px 3px rgba(37,99,235,.10);
+}
+
+#page-4 .confirmation-subtitle {
+  color: #5376A8;
+}
+
+#page-4 .confirmation-ticket {
+  background: linear-gradient(145deg,#FFFFFF,#EFF6FF);
+  border: 1px solid #CBD5E1;
+  box-shadow:
+    0 8px 22px rgba(30,64,175,.08),
+    inset 0 1px 0 #FFFFFF;
+}
+
+#page-4 .confirmation-divider {
+  border-color: rgba(100,116,139,.30);
+}
+
+#page-4 .confirmation-info {
+  background: rgba(219,234,254,.55);
+  border: 1px solid rgba(147,197,253,.45);
+  border-radius: 16px;
+}
+
+#page-4 .confirmation-button {
+  background: linear-gradient(120deg,#1E40AF,#2563EB,#60A5FA);
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 22px rgba(37,99,235,.28),
+    inset 0 1px 0 rgba(255,255,255,.35);
+  transition: .3s ease;
+}
+
+#page-4 .confirmation-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37,99,235,.38);
+}
+
+#page-4 .confirmation-button:active {
+  transform: scale(.97);
+}
+
+#page-4 .confirmation-check {
+  background: linear-gradient(145deg,#EFF6FF,#DBEAFE);
+  border: 1px solid #BFDBFE;
+  box-shadow:
+    0 0 28px rgba(96,165,250,.25),
+    inset 0 1px 5px #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  #page-4 .confirmation-card {
+    padding: 24px 19px;
+  }
+}
+
+
 
   </style>
 </head>
@@ -1570,59 +1676,182 @@ height: auto;
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 4: SUCCESS PASS (Checkmark Animation + Guest Name + Confetti)    -->
-    <!-- ===================================================================== -->
-    <section id="page-4" class="screen-view">
-      <div class="w-full max-w-[400px] rounded-3xl card-glass-surface p-6 sm:p-8 text-center relative overflow-hidden">
-        
-        <!-- Top Glow Accent -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[2px] bg-gradient-to-r from-transparent via-ice-300 to-transparent"></div>
+    
+<!-- ===================================================================== -->
+<!-- PAGE 4: VIP CONFIRMATION — PEARL WHITE + ROYAL BLUE + PLATINUM SILVER -->
+<!-- ===================================================================== -->
+<section id="page-4" class="screen-view">
 
-        <!-- Animated Checkmark Container -->
-        <div id="checkmark-container" class="w-20 h-20 mx-auto mb-5 rounded-full bg-ice-500/15 border border-ice-400/35 flex items-center justify-center shadow-[0_0_30px_rgba(56,189,248,0.35)]">
-          <!-- SVG injected dynamically on Page 4 activation so animation replays cleanly -->
-        </div>
+  <div class="confirmation-card text-center">
 
-        <!-- Status Title -->
-        <p class="text-[11px] tracking-[0.28em] uppercase text-ice-300 font-semibold mb-1">AMS New Year Party 2027</p>
-        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-[0.1em] text-silver-metallic mb-5">
-          REGISTRATION SUCCESSFUL
-        </h2>
+    <!-- Decorative Frame -->
+    <div class="confirmation-frame"></div>
 
-        <!-- Digital VIP Pass Ticket Box -->
-        <div class="rounded-2xl bg-navy-950/80 border border-silver-300/20 p-5 mb-6 relative overflow-hidden">
-          <!-- Ticket Perforation Circles -->
-          <div class="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-navy-900 border-r border-silver-300/20"></div>
-          <div class="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-navy-900 border-l border-silver-300/20"></div>
+    <!-- Top Accent -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2
+                w-3/4 h-[2px]
+                bg-gradient-to-r from-transparent via-blue-400 to-transparent">
+    </div>
 
-          <p class="text-[10px] tracking-[0.25em] uppercase text-silver-400 mb-1">Registered Guest</p>
-          <h3 id="display-guest-name" class="text-lg sm:text-xl font-bold text-white tracking-wide break-words">
-            -
-          </h3>
-          <p id="display-guest-company" class="text-xs sm:text-sm text-ice-300 font-medium mt-1 break-words">
-            -
-          </p>
+    <!-- Checkmark -->
+    <div id="checkmark-container"
+         class="confirmation-check w-20 h-20 mx-auto mb-5 rounded-full
+                flex items-center justify-center relative z-10">
+    </div>
 
-          <div class="my-3.5 border-t border-dashed border-silver-400/25"></div>
+    <!-- Confirmation Heading -->
+    <p class="text-[10px] tracking-[0.3em] uppercase
+              text-blue-600 font-semibold mb-2 relative z-10">
+      AMS NEW YEAR PARTY 2027
+    </p>
 
-          <div class="flex items-center justify-center text-[13px] text-ice-400 font-medium">
-  <span class="flex items-center justify-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-ice-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]"></span>
-    CONFIRMED
-  </span>
-</div>
-        </div>
+    <h2 class="confirmation-title font-display
+               text-xl sm:text-2xl font-bold tracking-[0.08em]
+               mb-2 relative z-10">
+      REGISTRATION CONFIRMED
+    </h2>
 
-        <p class="text-xs text-silver-300/80 leading-relaxed mb-2">
-          บันทึกหน้าจอนี้ไว้เพื่อแสดงสิทธิ์หน้างาน<br/>แล้วพบกันในค่ำคืนสุดพิเศษครับ
-        </p>
+    <p class="confirmation-subtitle text-sm mb-5 relative z-10">
+      การลงทะเบียนของคุณสำเร็จแล้ว
+    </p>
 
+    <!-- Guest VIP Ticket -->
+    <div class="confirmation-ticket rounded-2xl p-5 mb-5
+                relative overflow-hidden z-10">
+
+      <div class="absolute -left-2.5 top-1/2 -translate-y-1/2
+                  w-5 h-5 rounded-full bg-[#F0F5FD]">
       </div>
-    </section>
 
+      <div class="absolute -right-2.5 top-1/2 -translate-y-1/2
+                  w-5 h-5 rounded-full bg-[#F0F5FD]">
+      </div>
+
+      <p class="text-[10px] tracking-[0.25em] uppercase
+                text-slate-500 mb-2">
+        REGISTERED VIP GUEST
+      </p>
+
+      <h3 id="display-guest-name"
+          class="text-lg sm:text-xl font-bold text-blue-950
+                 tracking-wide break-words">
+        -
+      </h3>
+
+      <p id="display-guest-company"
+         class="text-xs sm:text-sm text-blue-600 font-medium mt-1 break-words">
+        -
+      </p>
+
+      <div class="my-4 border-t border-dashed confirmation-divider"></div>
+
+      <div class="flex items-center justify-center gap-2
+                  text-blue-700 text-xs font-bold tracking-[0.18em]">
+        <span class="w-2 h-2 rounded-full bg-blue-500
+                     shadow-[0_0_9px_rgba(37,99,235,.6)]">
+        </span>
+        CONFIRMED
+      </div>
+    </div>
+
+    <!-- Event Details -->
+    <div class="confirmation-info p-4 mb-5 text-left relative z-10">
+
+      <p class="text-center text-[10px] tracking-[0.25em]
+                font-bold text-blue-800 mb-3">
+        EVENT DETAILS
+      </p>
+
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center">
+          <svg class="w-5 h-5 text-blue-600" fill="none"
+               stroke="currentColor" stroke-width="1.8"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[10px] text-slate-500">DATE & TIME</p>
+          <p class="text-xs font-semibold text-blue-950">
+            รายละเอียดวันและเวลาจัดงาน
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center">
+          <svg class="w-5 h-5 text-blue-600" fill="none"
+               stroke="currentColor" stroke-width="1.8"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[10px] text-slate-500">VENUE</p>
+          <p class="text-xs font-semibold text-blue-950">
+            รายละเอียดสถานที่จัดงาน
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Thank You -->
+    <div class="relative z-10 mb-5">
+      <h3 class="font-display text-2xl font-bold
+                 text-blue-800 tracking-[0.12em]">
+        THANK YOU!
+      </h3>
+
+      <p class="font-display text-base font-bold
+                text-blue-600 tracking-[0.16em] mt-1">
+        SEE YOU THERE
+      </p>
+
+      <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+        ขอบคุณที่ร่วมเป็นส่วนหนึ่งของค่ำคืนสุดพิเศษ
+      </p>
+    </div>
+
+    <!-- Closing Message -->
+    <p class="text-[9px] tracking-[0.16em] font-semibold
+              text-blue-700 leading-relaxed relative z-10 mb-5">
+      WE LOOK FORWARD TO CELEBRATING WITH YOU
+    </p>
+
+    <div class="relative z-10 mb-5">
+      <div class="w-20 h-px bg-gradient-to-r
+                  from-transparent via-slate-400 to-transparent mx-auto mb-3">
+      </div>
+
+      <p class="text-[10px] tracking-[0.16em]
+                text-slate-500 font-semibold">
+        AMS • ALLIED MANUFACTURING SERVICE
+      </p>
+    </div>
+
+    <!-- Back to Home -->
+    <button type="button"
+            onclick="window.location.reload()"
+            class="confirmation-button w-full py-3.5 px-5 rounded-xl
+                   font-semibold text-xs tracking-[0.18em]
+                   flex items-center justify-center gap-2 relative z-10">
+
+      <svg class="w-4 h-4" fill="none" stroke="currentColor"
+           stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 10.5L12 3l9 7.5M5.25 9v10.5h13.5V9M9 19.5v-6h6v6"/>
+      </svg>
+
+      BACK TO HOME
+    </button>
+
+  </div>
+</section>
   </main>
-
   <script>
     /**
      * ============================================================================
