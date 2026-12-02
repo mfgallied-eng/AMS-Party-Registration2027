@@ -422,37 +422,32 @@
 @media (max-width: 768px) {
 
   #opening-stage {
-    perspective: none;
-    -webkit-perspective: none;
+    perspective: none !important;
+    -webkit-perspective: none !important;
     overflow: visible;
   }
 
-  .card-door-left,
-  .card-door-right {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  #opening-stage .card-door-left,
+  #opening-stage .card-door-right {
     transition:
       transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 1.5s ease,
-      filter 1.5s ease;
+      opacity 1.5s ease !important;
     -webkit-transition:
       -webkit-transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 1.5s ease,
-      filter 1.5s ease;
+      opacity 1.5s ease !important;
+    opacity: 1;
   }
 
-  /* เปิดประตูด้านซ้าย */
   #opening-stage.is-opening .card-door-left {
-    transform: translateX(-105%);
-    -webkit-transform: translateX(-105%);
-    opacity: 0;
+    transform: translate3d(-110%, 0, 0) !important;
+    -webkit-transform: translate3d(-110%, 0, 0) !important;
+    opacity: 0 !important;
   }
 
-  /* เปิดประตูด้านขวา */
   #opening-stage.is-opening .card-door-right {
-    transform: translateX(105%);
-    -webkit-transform: translateX(105%);
-    opacity: 0;
+    transform: translate3d(110%, 0, 0) !important;
+    -webkit-transform: translate3d(110%, 0, 0) !important;
+    opacity: 0 !important;
   }
 }
 
