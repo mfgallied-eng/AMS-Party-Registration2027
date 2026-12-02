@@ -1154,6 +1154,80 @@ height: auto;
   filter: drop-shadow(0 2px 4px rgba(37,99,235,.3));
 }
 
+    
+/* =========================================================
+   AMS VIP — MOBILE CENTER BALANCE
+   PAGE 1 ONLY | จัดการ์ดและปุ่มให้อยู่กึ่งกลาง
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  /* จัดหน้าแรกให้อยู่กึ่งกลางหน้าจอ */
+  #page-1 {
+    justify-content: center !important;
+    padding: 20px 16px !important;
+    overflow-y: auto !important;
+  }
+
+  /* จัดกลุ่ม VIP + Card + Button */
+  #page-1 > div {
+    width: 100%;
+    margin: auto !important;
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  /* ป้าย VIP */
+  #page-1 > div > div:first-child {
+    margin-bottom: 22px !important;
+  }
+
+  /* การ์ด */
+  #page-1 .perspective-stage {
+    position: relative;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    flex-shrink: 0;
+  }
+
+  /* ปุ่ม OPEN INVITATION */
+  #page-1 > div > div:last-child {
+    margin-top: 30px !important;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  #page-1 button#btn-open-invitation {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+  }
+}
+
+/* มือถือจอเล็ก */
+@media (max-width: 380px) {
+
+  #page-1 {
+    padding: 16px 14px !important;
+  }
+
+  #page-1 > div > div:first-child {
+    margin-bottom: 17px !important;
+  }
+
+  #page-1 .perspective-stage {
+    max-width: 315px !important;
+  }
+
+  #page-1 > div > div:last-child {
+    margin-top: 24px !important;
+  }
+}
+
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
