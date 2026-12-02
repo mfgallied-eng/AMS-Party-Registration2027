@@ -860,16 +860,10 @@
           })
           .registerGuest(payload);
       } else {
-        // Fallback preview mode if opened locally outside GAS
-        setTimeout(() => {
-          setLoadingState(false);
-          renderSuccessPage({
-            fullName: payload.fullName,
-            company: payload.company,
-            regId: 'AMS27-PREVIEW'
-          });
-        }, 1200);
-      }
+      } else {
+  setLoadingState(false);
+  showError('ไม่สามารถเชื่อมต่อระบบลงทะเบียนได้ กรุณาเข้าใช้งานผ่านระบบที่กำหนด');
+}
     });
   </script>
 </body>
