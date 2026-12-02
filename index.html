@@ -300,10 +300,16 @@
     }
 
    
+
 /* PAGE 2 — PREMIUM CINEMATIC CARD OPENING */
 
+/* 3D Stage: Desktop + iOS Safari */
 #opening-stage {
+  position: relative;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   isolation: isolate;
 }
 
@@ -311,13 +317,27 @@
 .card-door-left,
 .card-door-right {
   position: relative;
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
   overflow: hidden;
+
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
   transition:
     transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 1.5s ease,
     filter 1.5s ease;
+
+  -webkit-transition:
+    -webkit-transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.5s ease,
+    filter 1.5s ease;
+
   will-change: transform, opacity;
 }
 
@@ -329,6 +349,7 @@
       rgba(30, 55, 95, .98),
       rgba(7, 14, 30, .98) 55%,
       rgba(45, 75, 110, .95));
+
   box-shadow:
     inset 0 0 30px rgba(125, 211, 252, .08),
     inset 0 1px 1px rgba(255,255,255,.25);
@@ -374,25 +395,42 @@
 /* Door hinge */
 .card-door-left {
   transform-origin: left center;
+  -webkit-transform-origin: left center;
 }
 
 .card-door-right {
   transform-origin: right center;
+  -webkit-transform-origin: right center;
 }
 
 /* Opening motion */
 #opening-stage.is-opening .card-door-left {
   transform: rotateY(-155deg) scale(.96);
+  -webkit-transform: rotateY(-155deg) scale(.96);
   opacity: .08;
   filter: brightness(1.8);
 }
 
 #opening-stage.is-opening .card-door-right {
   transform: rotateY(155deg) scale(.96);
+  -webkit-transform: rotateY(155deg) scale(.96);
   opacity: .08;
   filter: brightness(1.8);
 }
 
+/* Mobile Safari rendering support */
+@media (max-width: 768px) {
+  #opening-stage {
+    perspective: 1100px;
+    -webkit-perspective: 1100px;
+  }
+
+  .card-door-left,
+  .card-door-right {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
 
 /* Brighter Ice Blue Light Burst */
 .ice-light-burst {
@@ -857,8 +895,7 @@ height: auto;
 </div>
 
 <!-- Official Theme -->
-<div class="relative z-10 text-center mb-3">
-
+<div class="relative z-10 text-center mb-8">
   <p class="text-[9px] tracking-[0.4em] text-sky-300 font-semibold mb-2">
     THE NIGHT'S SIGNATURE
   </p>
