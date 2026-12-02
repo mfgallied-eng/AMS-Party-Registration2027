@@ -561,6 +561,178 @@ height: auto;
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+    
+/* =========================================================
+   AMS PEARL WHITE VIP CARD — PAGE 1 ONLY
+   Pearl White + Royal Blue + Metallic Silver
+   ========================================================= */
+
+#tilt-card.royal-card {
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(255,255,255,1) 0%,
+      rgba(255,255,255,.96) 42%,
+      transparent 75%
+    ),
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(191,219,254,.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(203,213,225,.40),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #FFFFFF 0%,
+      #F8FAFC 42%,
+      #E9EFF7 75%,
+      #FFFFFF 100%
+    );
+
+  border: 1px solid #CBD5E1;
+
+  box-shadow:
+    0 28px 65px rgba(0,0,0,.42),
+    0 0 25px rgba(96,165,250,.18),
+    inset 0 2px 3px rgba(255,255,255,1),
+    inset 0 -2px 12px rgba(148,163,184,.18);
+}
+
+/* Double Metallic Frame */
+#tilt-card .royal-frame {
+  border: 1px solid rgba(37,99,235,.55);
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.85),
+    0 0 0 4px rgba(148,163,184,.55),
+    inset 0 0 15px rgba(148,163,184,.12);
+}
+
+#tilt-card .royal-frame::before {
+  border-color: rgba(148,163,184,.38);
+}
+
+/* Luxury Silver & Blue Corners */
+#tilt-card .royal-corner {
+  border-color: #2563EB;
+  opacity: .9;
+  filter: drop-shadow(0 0 3px rgba(37,99,235,.2));
+}
+
+/* Silver Blue Sparkles */
+#tilt-card .royal-star {
+  color: #94A3B8;
+  text-shadow:
+    0 0 5px rgba(255,255,255,.95),
+    0 0 12px rgba(96,165,250,.65);
+}
+
+/* AMS Logo Spotlight */
+#tilt-card .royal-logo-halo {
+  border-color: rgba(96,165,250,.45);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255,255,255,.95) 0%,
+    rgba(191,219,254,.45) 40%,
+    rgba(147,197,253,.20) 60%,
+    transparent 78%
+  );
+
+  filter: blur(4px);
+
+  box-shadow:
+    0 0 22px rgba(96,165,250,.30),
+    0 0 45px rgba(148,163,184,.25),
+    inset 0 0 20px rgba(255,255,255,.8);
+}
+
+/* Metallic Divider */
+#tilt-card .royal-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #94A3B8,
+    #2563EB,
+    #CBD5E1,
+    #94A3B8,
+    transparent
+  );
+
+  box-shadow: 0 0 8px rgba(96,165,250,.25);
+}
+
+/* Blue Diamond */
+#tilt-card .royal-diamond {
+  background: linear-gradient(135deg,#60A5FA,#1E40AF);
+  box-shadow: 0 0 8px rgba(96,165,250,.45);
+}
+
+/* Main Title — Metallic Navy */
+#tilt-card .text-silver-metallic {
+  background: linear-gradient(
+    135deg,
+    #0F172A 0%,
+    #334155 35%,
+    #1D4ED8 65%,
+    #64748B 85%,
+    #0F172A 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 2px 8px rgba(148,163,184,.15);
+}
+
+/* Ice Blue Text → Royal Blue */
+#tilt-card .text-ice-glow {
+  color: #1D4ED8;
+  text-shadow:
+    0 1px 2px rgba(148,163,184,.25),
+    0 0 12px rgba(96,165,250,.18);
+}
+
+/* Override White & Light Text */
+#tilt-card .text-white {
+  color: #172554;
+}
+
+#tilt-card .text-sky-200,
+#tilt-card .text-sky-300 {
+  color: #2563EB;
+}
+
+#tilt-card .text-silver-200 {
+  color: #475569;
+}
+
+#tilt-card .text-slate-400 {
+  color: #64748B;
+}
+
+/* Refined Text Shadow */
+#tilt-card .royal-title-glow {
+  text-shadow: 0 2px 5px rgba(148,163,184,.22);
+}
+
+/* Pearl Silver Shimmer */
+#tilt-card .card-shimmer {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255,255,255,.55) 40%,
+    rgba(191,219,254,.22) 50%,
+    rgba(255,255,255,.55) 60%,
+    transparent 80%
+  );
+
+  background-size: 200% 100%;
+}
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
