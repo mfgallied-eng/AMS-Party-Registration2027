@@ -264,12 +264,14 @@
   transform: translateY(0) scale(1);
 }
 
-
 /* AMS 20 Years Logo Reveal */
 .ams-logo {
-  width: 145px;
-  max-width: 48%;
+  display: block;
+  width: 180px;
+  max-width: 75%;
   height: auto;
+  min-height: 40px;
+  object-fit: contain;
   opacity: 0;
   transform: scale(0.65);
   filter:
@@ -279,6 +281,14 @@
     opacity 1s ease 0.35s,
     transform 1.3s cubic-bezier(.22, 1, .36, 1) 0.35s,
     filter 1s ease;
+}
+
+#opening-stage.is-opening .ams-logo {
+  opacity: 1;
+  transform: scale(1);
+  filter:
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 38px rgba(56, 189, 248, 0.75));
 }
 
 #opening-stage.is-opening .ams-logo {
