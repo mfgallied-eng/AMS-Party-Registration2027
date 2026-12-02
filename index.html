@@ -844,26 +844,60 @@
       };
 
       // Check if running inside Google Apps Script environment
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler((response) => {
-            setLoadingState(false);
-            if (response && response.success) {
-              renderSuccessPage(response.data);
-            } else {
-              showError((response && response.message) || 'ไม่สามารถลงทะเบียนได้ กรุณาลองใหม่อีกครั้ง');
-            }
-          })
-          .withFailureHandler((err) => {
-            setLoadingState(false);
-            showError('การเชื่อมต่อขัดข้อง: ' + (err.message || 'กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'));
-          })
-          .registerGuest(payload);
-      } else {
-      } else {
-  setLoadingState(false);
-  showError('ไม่สามารถเชื่อมต่อระบบลงทะเบียนได้ กรุณาเข้าใช้งานผ่านระบบที่กำหนด');
+      const GAS_API_URL = 'ใส่_URL_GOOGLE_APPS_SCRIPT_ที่ลงท้ายด้วย_exec';
+
+const callbackName = 'amsRegCallback_' + Date.now() + '_' +
+  Math.floor(Math.random() * 100000);
+
+const script = document.createElement('script');
+let requestFinished = false;
+let timeoutId;
+
+function cleanupRequest() {
+  if (requestFinished) return;
+  requestFinished = true;
+
+  clearTimeout(timeoutId);
+  script.remove();
+  delete window[callbackName];
 }
+
+timeoutId = setTimeout(() => {
+  cleanupRequest();
+  setLoadingState(false);
+  showError('ระบบใช้เวลาตอบกลับนานเกินไป กรุณาลองใหม่อีกครั้ง');
+}, 20000);
+
+window[callbackName] = (response) => {
+  cleanupRequest();
+  setLoadingState(false);
+
+  if (response && response.success) {
+    renderSuccessPage(response.data);
+  } else {
+    showError(
+      (response && response.message) ||
+      'ไม่สามารถลงทะเบียนได้ กรุณาลองใหม่อีกครั้ง'
+    );
+  }
+};
+
+script.onerror = () => {
+  cleanupRequest();
+  setLoadingState(false);
+  showError('ไม่สามารถเชื่อมต่อระบบลงทะเบียนได้ กรุณาลองใหม่อีกครั้ง');
+};
+
+const params = new URLSearchParams({
+  action: 'register',
+  callback: callbackName,
+  data: JSON.stringify(payload)
+});
+
+script.async = true;
+script.src = GAS_API_URL + '?' + params.toString();
+
+document.body.appendChild(script);
     });
   </script>
 </body>
