@@ -128,6 +128,117 @@
   -webkit-backdrop-filter: blur(18px);
 }
 
+    
+/* ROYAL GALA — PREMIUM DECORATION */
+
+.royal-card {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(37,99,160,.30), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(14,165,233,.16), transparent 55%),
+    linear-gradient(145deg, #142C50 0%, #08172F 48%, #030B1B 100%);
+  border: 1px solid rgba(226,232,240,.65);
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.75),
+    0 0 35px rgba(56,189,248,.22),
+    inset 0 0 35px rgba(125,211,252,.08);
+}
+
+.royal-frame {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(203,213,225,.48);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.royal-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(125,211,252,.24);
+  border-radius: 15px;
+}
+
+.royal-corner {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-color: #A5DFFF;
+  opacity: .85;
+  filter: drop-shadow(0 0 5px rgba(56,189,248,.65));
+}
+
+.royal-corner.tl {
+  top: 15px; left: 15px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.royal-corner.tr {
+  top: 15px; right: 15px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.royal-corner.bl {
+  bottom: 15px; left: 15px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.royal-corner.br {
+  bottom: 15px; right: 15px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.royal-star {
+  position: absolute;
+  color: #E0F2FE;
+  text-shadow: 0 0 8px #38BDF8, 0 0 18px #38BDF8;
+  pointer-events: none;
+}
+
+.royal-logo-halo {
+  position: absolute;
+  width: 175px;
+  height: 125px;
+  border: 1px solid rgba(125,211,252,.32);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  box-shadow:
+    0 0 20px rgba(56,189,248,.12),
+    inset 0 0 20px rgba(56,189,248,.10);
+}
+
+.royal-divider {
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148,163,184,.75),
+    #7DD3FC,
+    rgba(148,163,184,.75),
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(56,189,248,.45);
+}
+
+.royal-title-glow {
+  text-shadow:
+    0 2px 2px rgba(0,0,0,.5),
+    0 0 18px rgba(125,211,252,.25);
+}
+
+.royal-diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #CBD5E1;
+  box-shadow: 0 0 10px #7DD3FC;
+}
+
     /* Subtle Shimmer Sweep on Card */
     .card-shimmer {
       position: absolute;
@@ -310,15 +421,6 @@ height: auto;
     drop-shadow(0 0 38px rgba(56, 189, 248, 0.75));
 }
 
-#opening-stage.is-opening .ams-logo {
-  opacity: 1;
-  transform: scale(1);
-  filter:
-    drop-shadow(0 0 18px rgba(255, 255, 255, 0.85))
-    drop-shadow(0 0 38px rgba(56, 189, 248, 0.75));
-}
-
-
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .card-door-left,
@@ -449,59 +551,125 @@ height: auto;
 
         <!-- 3D Perspective Invitation Card -->
         <div class="perspective-stage w-full max-w-[340px] sm:max-w-[370px] aspect-[3/4.1] mx-auto">
-          <div id="tilt-card" class="invitation-card-wrapper relative w-full h-full rounded-3xl midnight-card p-6 sm:p-8 flex flex-col items-center justify-between overflow-hidden">
+          <div id="tilt-card" class="invitation-card-wrapper relative w-full h-full rounded-3xl royal-card p-6 sm:p-8 flex flex-col items-center justify-between overflow-hidden">
             
-            <!-- Shimmer Overlay -->
-            <div class="card-shimmer"></div>
+            
+<!-- ROYAL GALA INVITATION CARD -->
 
-            <!-- Decorative Corner Accents -->
-            <div class="absolute top-3.5 left-3.5 w-6 h-6 border-t border-l border-silver-200/40 rounded-tl-lg"></div>
-            <div class="absolute top-3.5 right-3.5 w-6 h-6 border-t border-r border-silver-200/40 rounded-tr-lg"></div>
-            <div class="absolute bottom-3.5 left-3.5 w-6 h-6 border-b border-l border-silver-200/40 rounded-bl-lg"></div>
-            <div class="absolute bottom-3.5 right-3.5 w-6 h-6 border-b border-r border-silver-200/40 rounded-br-lg"></div>
+<div class="card-shimmer"></div>
 
-            <!-- Inner Thin Frame -->
-            <div class="absolute inset-2.5 rounded-2xl border border-ice-400/20 pointer-events-none"></div>
+<!-- Luxury Frame -->
+<div class="royal-frame"></div>
 
-<!-- Header: AMS Luxury Floating Logo -->
-<div class="flex flex-col items-center mt-1 z-10">
-  <div class="w-36 h-28 sm:w-40 sm:h-32 flex items-center justify-center relative">
-    <div class="absolute inset-3 rounded-full bg-sky-400/20 blur-2xl"></div>
+<div class="royal-corner tl"></div>
+<div class="royal-corner tr"></div>
+<div class="royal-corner bl"></div>
+<div class="royal-corner br"></div>
+
+<!-- Decorative Stars -->
+<span class="royal-star text-xl top-16 left-9">✦</span>
+<span class="royal-star text-xs top-28 right-10">✧</span>
+<span class="royal-star text-sm top-1/2 left-7">✧</span>
+<span class="royal-star text-lg top-[55%] right-8">✦</span>
+<span class="royal-star text-xs bottom-24 left-12">✧</span>
+<span class="royal-star text-sm bottom-28 right-12">✦</span>
+
+<!-- Top Label -->
+<div class="relative z-10 text-center mt-3">
+  <div class="flex items-center justify-center gap-3">
+    <div class="w-7 h-px bg-sky-300/70"></div>
+    <span class="text-[9px] tracking-[0.32em] text-sky-200 font-semibold uppercase">
+      Exclusive VIP Invitation
+    </span>
+    <div class="w-7 h-px bg-sky-300/70"></div>
+  </div>
+</div>
+
+<!-- AMS Logo -->
+<div class="relative z-10 flex flex-col items-center mt-1">
+
+  <div class="relative w-44 h-32 flex items-center justify-center">
+
+    <div class="royal-logo-halo"></div>
+
+    <div class="absolute w-32 h-24 rounded-full bg-sky-400/15 blur-2xl"></div>
+
     <img
       src="https://www.alliedmfg.co.th/wp-content/uploads/2026/11/b91eb945-7af8-4044-9fb8-9bdcc8e417be.png"
       alt="AMS 20 Years"
-      class="relative w-full h-full object-contain drop-shadow-[0_0_12px_rgba(125,211,252,0.65)]"
+      class="relative z-10 w-36 h-28 object-contain drop-shadow-[0_0_16px_rgba(125,211,252,0.75)]"
     />
+
   </div>
-  <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-sky-300 to-transparent mt-1 shadow-[0_0_10px_#38BDF8]"></div>
-</div>
 
-            <!-- Center Title: NEW YEAR PARTY 2027 -->
-            <div class="text-center z-10 my-auto -translate-y-6">
-              <p class="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-ice-300 font-medium mb-2">You Are Invited To</p>
-              <h1 class="font-display text-2xl sm:text-[28px] font-extrabold tracking-[0.12em] leading-tight text-silver-metallic">
-                NEW YEAR<br/>PARTY
-              </h1>
-              <div class="mt-2 inline-block px-4 py-0.5 rounded-full bg-ice-500/10 border border-ice-400/30">
-                <span class="font-display text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-ice-glow pl-[0.2em]">2027</span>
-              </div>
-            </div>
-
-            
-<!-- Card Footer: Premium Theme Highlight -->
-<div class="w-full text-center z-10 mb-1">
-  <div class="inline-flex flex-col items-center px-5 py-2.5 rounded-xl bg-ice-400/5">
-    <span class="text-[9px] sm:text-[10px] tracking-[0.35em] uppercase text-ice-300 font-semibold mb-1">
-      OFFICIAL THEME
+  <div class="flex items-center gap-2 mt-1">
+    <div class="w-8 h-px bg-slate-400/60"></div>
+    <div class="royal-diamond"></div>
+    <span class="text-[9px] tracking-[0.3em] text-silver-200">
+      CELEBRATING EXCELLENCE
     </span>
-    <p class="font-display text-sm sm:text-base font-extrabold tracking-[0.12em] uppercase text-ice-glow">
-      NIGHT OF SHINING BLUE
-    </p>
+    <div class="royal-diamond"></div>
+    <div class="w-8 h-px bg-slate-400/60"></div>
   </div>
+
 </div>
 
-          </div>
-        </div>
+<!-- Main Event Title -->
+<div class="relative z-10 text-center my-auto">
+
+  <p class="text-[10px] tracking-[0.38em] text-sky-200 uppercase mb-3">
+    You Are Cordially Invited
+  </p>
+
+  <h1 class="font-display text-[29px] sm:text-3xl font-bold tracking-[0.12em] leading-tight text-silver-metallic royal-title-glow">
+    NEW YEAR
+  </h1>
+
+  <div class="flex items-center justify-center gap-3 my-1">
+    <div class="w-9 h-px bg-sky-300/60"></div>
+    <span class="font-display text-2xl tracking-[0.25em] text-ice-glow">
+      PARTY
+    </span>
+    <div class="w-9 h-px bg-sky-300/60"></div>
+  </div>
+
+  <div class="relative inline-block mt-2 px-7 py-1.5">
+    <div class="absolute inset-0 border-y border-sky-300/40"></div>
+    <span class="font-display text-5xl font-extrabold tracking-[0.22em] pl-[0.22em] text-silver-metallic royal-title-glow">
+      2027
+    </span>
+  </div>
+
+  <div class="flex items-center justify-center gap-2 mt-4">
+    <div class="royal-divider"></div>
+  </div>
+
+</div>
+
+<!-- Official Theme -->
+<div class="relative z-10 text-center mb-3">
+
+  <p class="text-[9px] tracking-[0.4em] text-sky-300 font-semibold mb-2">
+    THE NIGHT'S SIGNATURE
+  </p>
+
+  <h2 class="font-display text-base sm:text-lg font-bold tracking-[0.12em] text-white royal-title-glow">
+    NIGHT OF
+  </h2>
+
+  <h2 class="font-display text-lg sm:text-xl font-extrabold tracking-[0.12em] text-ice-glow">
+    SHINING BLUE
+  </h2>
+
+  <div class="flex items-center justify-center gap-3 mt-3">
+    <span class="text-sky-200 text-xs">✦</span>
+    <span class="text-[8px] tracking-[0.35em] text-slate-300">
+      AN UNFORGETTABLE NIGHT
+    </span>
+    <span class="text-sky-200 text-xs">✦</span>
+  </div>
+
+</div>
 
         <!-- Action Button: OPEN INVITATION -->
         <div class="mt-7 w-full max-w-[300px]">
