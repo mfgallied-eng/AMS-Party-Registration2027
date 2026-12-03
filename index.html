@@ -1292,87 +1292,118 @@ height: auto;
   }
 }
 
-    /* =========================================================
-   AMS VIP CONFIRMATION — COMPACT PLATINUM EDITION
-   PAGE 4 ONLY | FIT SCREEN | NO SCROLL
+  
+/* =========================================================
+   AMS VIP CONFIRMATION — PREMIUM PLATINUM EDITION
+   PAGE 4 ONLY | MOBILE FIT | LUXURY CORPORATE
    ========================================================= */
 
 #page-4 {
-  padding: 12px !important;
+  padding: 14px !important;
   overflow: hidden !important;
   justify-content: center;
   align-items: center;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(96,165,250,.20), transparent 42%),
+    radial-gradient(ellipse at 85% 85%, rgba(191,219,254,.18), transparent 45%);
 }
 
 #page-4 .confirmation-card {
-  width: 100%;
-  max-width: 390px;
-  max-height: calc(100dvh - 24px);
-  overflow: hidden;
   position: relative;
-  border-radius: 26px;
-  padding: 18px 22px;
-  color: #172554;
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100dvh - 28px);
+  padding: clamp(16px, 3vh, 25px) 23px;
+  overflow: hidden;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  background:
-    radial-gradient(ellipse at 50% 0%,
-      rgba(219,234,254,.85),
-      transparent 48%),
-    linear-gradient(145deg,
-      #FFFFFF 0%,
-      #F8FAFC 55%,
-      #EAF2FF 100%);
-
+  color: #172554;
+  border-radius: 28px;
   border: 1px solid rgba(255,255,255,.95);
 
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(219,234,254,.95), transparent 45%),
+    linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 48%, #EAF2FF 100%);
+
   box-shadow:
-    0 25px 65px rgba(0,0,0,.35),
-    0 0 35px rgba(96,165,250,.22),
-    inset 0 1px 0 #FFFFFF;
+    0 28px 70px rgba(15,23,42,.30),
+    0 0 45px rgba(96,165,250,.16),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+/* Decorative platinum glow */
+#page-4 .confirmation-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(147,197,253,.25);
+  filter: blur(35px);
+  pointer-events: none;
 }
 
 #page-4 .confirmation-frame {
   position: absolute;
   inset: 9px;
-  border: 1px solid rgba(148,163,184,.45);
-  border-radius: 20px;
+  border: 1px solid rgba(148,163,184,.42);
+  border-radius: 21px;
   pointer-events: none;
 }
 
 #page-4 .confirmation-check {
-  width: 58px !important;
-  height: 58px !important;
-  margin-bottom: 10px !important;
+  width: 62px !important;
+  height: 62px !important;
+  margin: 0 auto 12px !important;
   flex-shrink: 0;
 
-  background: linear-gradient(145deg,#EFF6FF,#DBEAFE);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFFFFF, #DBEAFE);
   border: 1px solid #BFDBFE;
-  box-shadow: 0 0 28px rgba(96,165,250,.25);
+
+  box-shadow:
+    0 0 0 6px rgba(219,234,254,.42),
+    0 8px 25px rgba(37,99,235,.18),
+    inset 0 2px 5px rgba(255,255,255,.95);
 }
 
 #page-4 .confirmation-title {
   color: #173D83;
-  font-size: 19px;
+  font-size: clamp(17px, 4.5vw, 21px);
+  font-weight: 800;
+  letter-spacing: .07em;
   line-height: 1.3;
+  text-shadow: 0 1px 0 #FFFFFF;
 }
 
 #page-4 .confirmation-subtitle {
-  color: #5376A8;
+  color: #647FA6;
   font-size: 12px;
-  margin-bottom: 12px !important;
+  letter-spacing: .02em;
+  margin-bottom: 13px !important;
 }
 
+/* VIP Guest Ticket */
 #page-4 .confirmation-ticket {
-  padding: 12px !important;
-  margin-bottom: 10px !important;
+  position: relative;
+  padding: 14px !important;
+  margin-bottom: 11px !important;
+  border-radius: 17px;
 
-  background: linear-gradient(145deg,#FFFFFF,#EFF6FF);
-  border: 1px solid #CBD5E1;
-  box-shadow: 0 8px 22px rgba(30,64,175,.08);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.98), rgba(239,246,255,.95));
+
+  border: 1px solid #C7D8EF;
+
+  box-shadow:
+    0 9px 24px rgba(30,64,175,.08),
+    inset 0 1px 0 #FFFFFF;
 }
 
 #page-4 .confirmation-ticket .my-4 {
@@ -1381,26 +1412,30 @@ height: auto;
 }
 
 #page-4 .confirmation-divider {
-  border-color: rgba(100,116,139,.30);
+  border-color: rgba(100,116,139,.25);
 }
 
+/* Event Information */
 #page-4 .confirmation-info {
-  padding: 10px !important;
-  margin-bottom: 10px !important;
+  padding: 12px !important;
+  margin-bottom: 11px !important;
+  border-radius: 16px;
 
-  background: rgba(219,234,254,.55);
-  border: 1px solid rgba(147,197,253,.45);
-  border-radius: 15px;
+  background: linear-gradient(135deg, #EFF6FF, #F8FAFC);
+  border: 1px solid rgba(147,197,253,.50);
+
+  box-shadow: inset 0 1px 3px rgba(255,255,255,.9);
 }
 
 #page-4 .confirmation-info .mb-3 {
-  margin-bottom: 7px !important;
+  margin-bottom: 8px !important;
 }
 
 #page-4 .confirmation-info .w-9 {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
+  border-radius: 10px;
 }
 
 #page-4 .confirmation-info svg {
@@ -1409,7 +1444,7 @@ height: auto;
 }
 
 #page-4 .confirmation-info p {
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 #page-4 .confirmation-info .text-xs {
@@ -1420,51 +1455,67 @@ height: auto;
   margin-bottom: 8px !important;
 }
 
+/* Thank You Section */
 #page-4 .confirmation-card > .relative.z-10.mb-5 {
-  margin-bottom: 8px !important;
+  margin-bottom: 9px !important;
 }
 
 #page-4 .confirmation-card > .relative.z-10.mb-5 h3 {
-  font-size: 19px;
+  font-size: 20px;
+  letter-spacing: .12em;
+  color: #1E40AF;
+  text-shadow: 0 1px 0 #FFFFFF;
 }
 
 #page-4 .confirmation-card > .relative.z-10.mb-5 p {
   font-size: 10px;
-  margin-top: 3px !important;
+  color: #64748B;
+  margin-top: 4px !important;
 }
 
+/* Hide only the extra closing slogan */
 #page-4 .confirmation-card > p.text-\[9px\] {
   display: none;
 }
 
+/* AMS Brand Footer */
 #page-4 .confirmation-card > .relative.z-10.mb-5:last-of-type {
-  display: none;
+  margin-bottom: 9px !important;
 }
 
+#page-4 .confirmation-card > .relative.z-10.mb-5:last-of-type div {
+  border-color: rgba(148,163,184,.35);
+}
+
+/* Main Button */
 #page-4 .confirmation-button {
   flex-shrink: 0;
-  padding-top: 11px !important;
-  padding-bottom: 11px !important;
+  padding: 12px 18px !important;
+  border-radius: 13px;
 
-  background: linear-gradient(120deg,#1E40AF,#2563EB,#60A5FA);
+  background: linear-gradient(110deg, #173D83, #2563EB 58%, #60A5FA);
   color: #FFFFFF;
 
+  font-weight: 700;
+  letter-spacing: .04em;
+
   box-shadow:
-    0 8px 22px rgba(37,99,235,.28),
+    0 9px 22px rgba(37,99,235,.25),
     inset 0 1px 0 rgba(255,255,255,.35);
 
-  transition: .3s ease;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
 #page-4 .confirmation-button:hover {
   transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(37,99,235,.32);
 }
 
 #page-4 .confirmation-button:active {
   transform: scale(.97);
 }
 
-/* Small Screen */
+/* Small Mobile */
 @media (max-width: 380px) {
   #page-4 {
     padding: 8px !important;
@@ -1473,24 +1524,30 @@ height: auto;
   #page-4 .confirmation-card {
     max-height: calc(100dvh - 16px);
     padding: 13px 15px;
-    border-radius: 22px;
+    border-radius: 23px;
+  }
+
+  #page-4 .confirmation-frame {
+    inset: 7px;
+    border-radius: 18px;
+  }
+
+  #page-4 .confirmation-check {
+    width: 52px !important;
+    height: 52px !important;
+    margin-bottom: 9px !important;
+  }
+
+  #page-4 .confirmation-ticket {
+    padding: 10px !important;
+  }
+
+  #page-4 .confirmation-info {
+    padding: 9px !important;
   }
 
   #page-4 .confirmation-title {
     font-size: 17px;
-  }
-
-  #page-4 .confirmation-check {
-    width: 50px !important;
-    height: 50px !important;
-  }
-
-  #page-4 .confirmation-ticket {
-    padding: 9px !important;
-  }
-
-  #page-4 .confirmation-info {
-    padding: 8px !important;
   }
 }
 
@@ -1502,9 +1559,9 @@ height: auto;
   }
 
   #page-4 .confirmation-check {
-    width: 44px !important;
-    height: 44px !important;
-    margin-bottom: 6px !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin-bottom: 7px !important;
   }
 
   #page-4 .confirmation-subtitle {
@@ -1518,6 +1575,11 @@ height: auto;
 
   #page-4 .confirmation-card > .relative.z-10.mb-5 {
     margin-bottom: 5px !important;
+  }
+
+  #page-4 .confirmation-button {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
   }
 }
   </style>
