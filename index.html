@@ -2594,8 +2594,8 @@ function triggerIceSparkleBurst() {
       }
     }
 
-    function renderFX() {
-      ctx.clearRect(0, 0, width, height);
+    function drawFX() {
+  ctx.clearRect(0, 0, width, height);
 
       // 1. Render Ambient Sparkles
       for (let p of ambientParticles) {
@@ -2662,7 +2662,7 @@ ctx.fill();
       }
 
       // 3. Render Silver Confetti (Page 4)
-      if (confettiActive) {
+            if (confettiActive) {
         for (let c of confettiParticles) {
           c.x += c.vx + Math.sin(c.y * 0.02) * 0.5;
           c.y += c.vy;
@@ -2682,7 +2682,8 @@ ctx.fill();
         }
       }
 
-      
+    } // ปิดฟังก์ชัน drawFX()
+
 let fxRunning = false;
 let fxFrameId = null;
 let lastFrameTime = 0;
@@ -2690,20 +2691,15 @@ let lastFrameTime = 0;
 const FX_INTERVAL = 1000 / AMS_PERFORMANCE.fps;
 
 function renderFX(timestamp) {
-
   if (!fxRunning) return;
 
-  if (timestamp - lastFrameTime < FX_INTERVAL) {
-    fxFrameId = requestAnimationFrame(renderFX);
-    return;
+  if (timestamp - lastFrameTime >= FX_INTERVAL) {
+    lastFrameTime = timestamp;
+
+    // เรียกวาดเอฟเฟกต์เดิม
+    drawFX();
   }
 
-  lastFrameTime = timestamp;
-
-  // โค้ดวาด Canvas เดิมทั้งหมด
-  // ไม่ต้องเปลี่ยนรายละเอียดภายใน
-
-  // วางแทน requestAnimationFrame เดิม
   fxFrameId = requestAnimationFrame(renderFX);
 }
 
