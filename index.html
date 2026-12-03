@@ -47,6 +47,61 @@
 
   </script>
   <style>
+
+    /* =========================================
+   MOBILE VIP GOOGLE MAPS BUTTON
+   ========================================= */
+
+.venue-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 10px;
+  padding: 11px 16px;
+  min-height: 42px;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1e40af,
+    #2563eb
+  );
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 30px;
+
+  box-shadow: 0 4px 14px rgba(37,99,235,.25);
+
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease;
+}
+
+.venue-map-link i {
+  font-size: 14px;
+  color: #bfdbfe;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .venue-map-link {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    padding: 12px 15px;
+    min-height: 44px;
+    font-size: 9px;
+    letter-spacing: .8px;
+    margin-top: 10px;
+  }
+}
     /* Base & Mobile Viewport Handling */
     html, body {
       margin: 0;
