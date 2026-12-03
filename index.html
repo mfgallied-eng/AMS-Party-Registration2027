@@ -51,16 +51,17 @@
     /* =========================================
    MOBILE VIP GOOGLE MAPS BUTTON
    ========================================= */
-
 .venue-map-link {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
 
-  margin-top: 10px;
-  padding: 11px 16px;
-  min-height: 42px;
+  margin: 12px auto 0;
+  padding: 12px 20px;
+  min-height: 44px;
 
   background: linear-gradient(
     135deg,
@@ -73,34 +74,26 @@
   text-decoration: none;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
 
   border: 1px solid rgba(255,255,255,.5);
   border-radius: 30px;
 
-  box-shadow: 0 4px 14px rgba(37,99,235,.25);
+  box-shadow: 0 5px 16px rgba(37,99,235,.3);
 
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform .2s ease;
+  transition: all .25s ease;
+}
+
+.venue-map-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(37,99,235,.4);
 }
 
 .venue-map-link i {
   font-size: 14px;
   color: #bfdbfe;
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-  .venue-map-link {
-    display: flex;
-    width: fit-content;
-    max-width: 100%;
-    padding: 12px 15px;
-    min-height: 44px;
-    font-size: 9px;
-    letter-spacing: .8px;
-    margin-top: 10px;
-  }
 }
     /* Base & Mobile Viewport Handling */
     html, body {
@@ -2242,14 +2235,14 @@ height: auto;
           </p>
 
           <a
-  href="https://www.google.com/maps/place/Lee+Clan+Association+(Thailand)/@13.6342443,100.710294,17z/data=!3m1!4b1!4m6!3m5!1s0x311d5c2b212505d7:0x458876ea59bf1789!8m2!3d13.6342391!4d100.7128689!16s%2Fg%2F1hm2vt9pt?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+  href="https://www.google.com/maps/place/Lee+Clan+Association+(Thailand)/@13.6342443,100.710294,17z/data=!3m1!4b1!4m6!3m5!1s0x311d5c2b212505d7:0x458876ea59bf1789!8m2!3d13.6342391!4d100.7128689!16s%2Fg%2F1hm2vt9pt"
   target="_blank"
   rel="noopener noreferrer"
   class="venue-map-link"
 >
   <i class="fas fa-map-marker-alt"></i>
   LOCATION
-  <i class="fas fa-external-link-alt"></i>
+  <i class="fas fa-hand-pointer"></i>
 </a>
         </div>
       </div>
