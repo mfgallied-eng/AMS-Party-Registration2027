@@ -1838,6 +1838,31 @@ height: auto;
         font-size: 21px !important;
     }
 }
+
+    /* =========================================
+   FIX MOBILE VIP TICKET TEXT OVERFLOW
+   ========================================= */
+
+.confirmation-ticket {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box;
+}
+
+.confirmation-ticket h3 {
+    display: block;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    line-height: 1.5;
+    padding-bottom: 2px;
+}
+
+.confirmation-ticket p {
+    overflow-wrap: anywhere;
+}
+    
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
@@ -2270,18 +2295,6 @@ height: auto;
       </div>
 
     </div>
-
-    <!-- Thank You -->
-    <div class="relative z-10 mb-5">
-      <h3 class="font-display text-2xl font-bold
-                 text-blue-800 tracking-[0.12em]">
-        THANK YOU!
-      </h3>
-
-      <p class="font-display text-base font-bold
-                text-blue-600 tracking-[0.16em] mt-1">
-        SEE YOU THERE
-      </p>
 
       <p class="text-xs text-slate-500 mt-2 leading-relaxed">
         ขอบคุณที่ร่วมเป็นส่วนหนึ่งของค่ำคืนสุดพิเศษ
