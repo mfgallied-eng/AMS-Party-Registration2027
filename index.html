@@ -1907,6 +1907,48 @@ height: auto;
   display: inline-block;
 }
 
+    
+/* =====================================================
+   AMS ADAPTIVE VISUAL PERFORMANCE
+   KEEP ORIGINAL ROYAL BLUE DESIGN
+   ===================================================== */
+
+/* MEDIUM DEVICE */
+html.perf-medium .card-shimmer {
+  animation-duration: 12s !important;
+}
+
+html.perf-medium #tilt-card::after {
+  animation-duration: 14s !important;
+}
+
+/* LOW PERFORMANCE DEVICE */
+html.perf-low .card-shimmer {
+  animation-duration: 20s !important;
+}
+
+html.perf-low #tilt-card::after {
+  animation-duration: 22s !important;
+}
+
+html.perf-low .royal-logo-halo {
+  animation-duration: 12s !important;
+}
+
+html.perf-low .card-glass-surface,
+html.perf-low .midnight-card,
+html.perf-low .royal-card {
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+/* Keep original gradients and visual patterns */
+html.perf-low #tilt-card {
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.25),
+    0 0 20px rgba(96,165,250,.18) !important;
+}
+
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
@@ -2382,6 +2424,76 @@ height: auto;
 </section>
   </main>
   <script>
+
+    
+// =====================================================
+// AMS ADAPTIVE PERFORMANCE SYSTEM
+// Automatically adjusts effects for each device
+// =====================================================
+
+const AMS_PERFORMANCE = (() => {
+  const memory = navigator.deviceMemory || 4;
+  const cores = navigator.hardwareConcurrency || 4;
+  const saveData = navigator.connection?.saveData || false;
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  let level = 'high';
+
+  if (
+    saveData ||
+    reducedMotion ||
+    memory <= 2 ||
+    cores <= 2
+  ) {
+    level = 'low';
+  } else if (
+    memory <= 4 ||
+    cores <= 4
+  ) {
+    level = 'medium';
+  }
+
+  const settings = {
+    high: {
+      fps: 60,
+      ambient: 45,
+      burst: 110,
+      largeBurst: 18,
+      confetti: 85
+    },
+    medium: {
+      fps: 45,
+      ambient: 25,
+      burst: 65,
+      largeBurst: 10,
+      confetti: 40
+    },
+    low: {
+      fps: 30,
+      ambient: 12,
+      burst: 30,
+      largeBurst: 5,
+      confetti: 20
+    }
+  };
+
+  document.documentElement.classList.add(
+    'perf-' + level
+  );
+
+  return {
+    level,
+    ...settings[level]
+  };
+})();
+
+console.log(
+  'AMS Performance Mode:',
+  AMS_PERFORMANCE.level
+);
+
     /**
      * ============================================================================
      * 1. LIGHTWEIGHT PARTICLE & SILVER CONFETTI ENGINE (HTML5 Canvas)
@@ -2399,7 +2511,10 @@ height: auto;
 
     // Ambient floating ice/silver sparkles
     const ambientParticles = [];
-    const AMBIENT_COUNT = Math.min(45, Math.floor((width * height) / 18000));
+    const AMBIENT_COUNT = Math.min(
+  AMS_PERFORMANCE.ambient,
+  Math.floor((width * height) / 18000)
+);
 
     for (let i = 0; i < AMBIENT_COUNT; i++) {
       ambientParticles.push({
@@ -2426,7 +2541,7 @@ function triggerIceSparkleBurst() {
   burstParticles = [];
 
   // Main Ice Sparkle Burst
-  for (let i = 0; i < 110; i++) {
+  for (let i = 0; i < AMS_PERFORMANCE.burst; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = Math.random() * 8 + 2.5;
 
@@ -2443,7 +2558,7 @@ function triggerIceSparkleBurst() {
   }
 
   // Larger Premium Silver Sparkles
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < AMS_PERFORMANCE.largeBurst; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = Math.random() * 5 + 1;
 
@@ -2464,7 +2579,7 @@ function triggerIceSparkleBurst() {
       confettiActive = true;
       confettiParticles = [];
       const colors = ['#FFFFFF', '#E2E8F0', '#CBD5E1', '#94A3B8', '#7DD3FC', '#38BDF8'];
-      for (let i = 0; i < 85; i++) {
+      for (let i = 0; i < AMS_PERFORMANCE.confetti; i++) {
         confettiParticles.push({
           x: Math.random() * width,
           y: Math.random() * -height * 0.8 - 20,
@@ -2567,9 +2682,58 @@ ctx.fill();
         }
       }
 
-      requestAnimationFrame(renderFX);
-    }
-    renderFX();
+      
+let fxRunning = false;
+let fxFrameId = null;
+let lastFrameTime = 0;
+
+const FX_INTERVAL = 1000 / AMS_PERFORMANCE.fps;
+
+function renderFX(timestamp) {
+
+  if (!fxRunning) return;
+
+  if (timestamp - lastFrameTime < FX_INTERVAL) {
+    fxFrameId = requestAnimationFrame(renderFX);
+    return;
+  }
+
+  lastFrameTime = timestamp;
+
+  // โค้ดวาด Canvas เดิมทั้งหมด
+  // ไม่ต้องเปลี่ยนรายละเอียดภายใน
+
+  // วางแทน requestAnimationFrame เดิม
+  fxFrameId = requestAnimationFrame(renderFX);
+}
+
+function startFX() {
+  if (fxRunning || document.hidden) return;
+
+  fxRunning = true;
+  lastFrameTime = 0;
+
+  fxFrameId = requestAnimationFrame(renderFX);
+}
+
+function stopFX() {
+  fxRunning = false;
+
+  if (fxFrameId !== null) {
+    cancelAnimationFrame(fxFrameId);
+    fxFrameId = null;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopFX();
+  } else {
+    startFX();
+  }
+});
+
+startFX();
 
     /**
      * ============================================================================
