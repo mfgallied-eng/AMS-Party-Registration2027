@@ -2183,7 +2183,31 @@ html.perf-low #tilt-card {
             </div>
           </div>
 
-          <!-- Field 2: Company -->
+          
+          <!-- Field 2: Position -->
+          <div>
+            <label for="position" class="block text-xs font-medium tracking-[0.12em] uppercase text-silver-200 mb-2">
+              Position <span class="text-silver-400 normal-case tracking-normal">(ตำแหน่ง)</span> <span class="text-ice-400">*</span>
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-ice-400/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0H5zm12-13h4m-2-2v4"/>
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="position"
+                name="position"
+                required
+                autocomplete="organization-title"
+                placeholder="เช่น IT Manager / ผู้จัดการฝ่ายไอที"
+                class="input-luxury w-full pl-11 pr-4 py-3.5 rounded-2xl text-sm sm:text-base"
+              />
+            </div>
+          </div>
+
+          <!-- Field 3: Company -->
           <div>
             <label for="company" class="block text-xs font-medium tracking-[0.12em] uppercase text-silver-200 mb-2">
               Company <span class="text-silver-400 normal-case tracking-normal">(บริษัท / หน่วยงาน)</span> <span class="text-ice-400">*</span>
@@ -2325,6 +2349,11 @@ html.perf-low #tilt-card {
                  tracking-wide break-words">
         -
       </h3>
+
+            <p id="display-guest-position"
+         class="text-sm text-slate-600 font-medium mt-1 break-words">
+        -
+      </p>
 
       <p id="display-guest-company"
          class="text-xs sm:text-sm text-blue-600 font-medium mt-1 break-words">
@@ -2869,6 +2898,7 @@ btnOpenInvitation.addEventListener('click', openInvitation);
      */
     const regForm = document.getElementById('registration-form');
     const fullNameInput = document.getElementById('fullName');
+    const positionInput = document.getElementById('position');
     const companyInput = document.getElementById('company');
     const btnSubmit = document.getElementById('btn-submit');
     const pdpaAcknowledged = document.getElementById('pdpaAcknowledged');
@@ -2899,7 +2929,8 @@ pdpaAcknowledged.addEventListener('change', () => {
       isSubmitting = loading;
       btnSubmit.disabled = loading;
       fullNameInput.disabled = loading;
-      companyInput.disabled = loading;
+positionInput.disabled = loading;
+companyInput.disabled = loading;
 
       if (loading) {
         btnSubmitText.textContent = 'PROCESSING...';
@@ -2912,7 +2943,8 @@ pdpaAcknowledged.addEventListener('change', () => {
 
     function renderSuccessPage(data) {
       document.getElementById('display-guest-name').textContent = data.fullName;
-      document.getElementById('display-guest-company').textContent = data.company;
+document.getElementById('display-guest-position').textContent = data.position;
+document.getElementById('display-guest-company').textContent = data.company;
 
       // Inject Animated SVG Checkmark
       const checkmarkContainer = document.getElementById('checkmark-container');
@@ -2940,7 +2972,8 @@ pdpaAcknowledged.addEventListener('change', () => {
       hideError();
 
       const fullName = fullNameInput.value.trim();
-      const company = companyInput.value.trim();
+const position = positionInput.value.trim();
+const company = companyInput.value.trim();
 
       // Client-side validation
       if (!fullName || fullName.length < 2) {
@@ -2948,6 +2981,12 @@ pdpaAcknowledged.addEventListener('change', () => {
         fullNameInput.focus();
         return;
       }
+
+      if (!position || position.length < 2) {
+  showError('กรุณากรอกตำแหน่ง');
+  positionInput.focus();
+  return;
+}
 
       if (!company || company.length < 2) {
         showError('กรุณากรอกชื่อบริษัทหรือหน่วยงาน');
@@ -2958,9 +2997,10 @@ pdpaAcknowledged.addEventListener('change', () => {
       setLoadingState(true);
 
       const payload = {
-        fullName: fullName,
-        company: company
-      };
+  fullName: fullName,
+  position: position,
+  company: company
+};
 
       // Check if running inside Google Apps Script environment
       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxKL4Bfm6AuTSrypoHtF-4ip47tqDfff-VRBfecNtn5y1UJlSzA1MAxVc9vTJgDn0EA8g/exec';
