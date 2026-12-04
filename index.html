@@ -2427,8 +2427,7 @@ body {
 <!-- ===================================================================== -->
 <section id="page-4" class="screen-view">
 
-  <div class="confirmation-card text-center">
-
+  <div id="confirmationPage" class="confirmation-card text-center">
     <!-- Decorative Frame -->
     <div class="confirmation-frame"></div>
 
@@ -2604,25 +2603,28 @@ body {
       </p>
     </div>
 
-    <!-- Back to Home -->
-    <button type="button"
-            onclick="window.location.reload()"
-            class="confirmation-button w-full py-3.5 px-5 rounded-xl
-                   font-semibold text-xs tracking-[0.18em]
-                   flex items-center justify-center gap-2 relative z-10">
+    
+<!-- Save Confirmation Image -->
+<button type="button"
+        onclick="saveConfirmationImage()"
+        class="confirmation-button w-full py-3.5 px-5 rounded-xl
+               font-semibold text-xs tracking-[0.18em]
+               flex items-center justify-center gap-2 relative z-10">
 
-      <svg class="w-4 h-4" fill="none" stroke="currentColor"
-           stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round"
-              d="M3 10.5L12 3l9 7.5M5.25 9v10.5h13.5V9M9 19.5v-6h6v6"/>
-      </svg>
+  <svg class="w-4 h-4" fill="none" stroke="currentColor"
+       stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v4h14v-4"/>
+  </svg>
 
-      BACK TO HOME
-    </button>
+  SAVE IMAGE
+</button>
+
 
   </div>
 </section>
   </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
 
     
@@ -3208,6 +3210,79 @@ script.src = GAS_API_URL + '?' + params.toString();
 
 document.body.appendChild(script);
     });
+
+    
+async function saveConfirmationImage() {
+  const target = document.getElementById("confirmationPage");
+
+  if (!target) {
+    alert("ไม่พบหน้าคำยืนยันการลงทะเบียน");
+    return;
+  }
+
+  if (typeof html2canvas === "undefined") {
+    alert("โหลดระบบบันทึกภาพไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ");
+    return;
+  }
+
+  const button = target.querySelector(".confirmation-button");
+
+  try {
+    if (button) button.style.visibility = "hidden";
+
+    const canvas = await html2canvas(target, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      scrollX: 0,
+      scrollY: 0
+    });
+
+    if (button) button.style.visibility = "";
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+        alert("ไม่สามารถสร้างไฟล์ภาพได้ กรุณาลองใหม่");
+        return;
+      }
+
+      const file = new File(
+        [blob],
+        "AMS-Registration-Confirmation.png",
+        { type: "image/png" }
+      );
+
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "AMS Registration Confirmation"
+          });
+        } else {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = file.name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+          alert("ไม่สามารถแชร์หรือบันทึกภาพได้ กรุณาลองใหม่");
+        }
+      }
+    }, "image/png");
+
+  } catch (error) {
+    if (button) button.style.visibility = "";
+    console.error(error);
+    alert("ไม่สามารถบันทึกภาพได้ กรุณาลองใหม่");
+  }
+}
+
   </script>
 
   <script>
@@ -3264,6 +3339,7 @@ document.getElementById("openExternal").onclick = function () {
 };
 })();
 </script>
+  
 
   
 </body>
