@@ -48,6 +48,47 @@
   </script>
   <style>
 
+    
+/* =====================================================
+   AMS MOBILE PERFORMANCE — SMOOTH MODE
+   KEEP IMPORTANT EVENT ANIMATIONS
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+  /* Reduce continuous shimmer */
+  .card-shimmer {
+    animation-duration: 20s !important;
+    opacity: 0.55;
+  }
+
+  /* Stop continuous decorative halo pulse */
+  .royal-logo-halo {
+    animation: none !important;
+  }
+
+  /* Stop decorative star movement */
+  .royal-star {
+    animation: none !important;
+  }
+
+  /* Disable continuous 3D floating on mobile */
+  #tilt-card {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Respect device motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .card-shimmer,
+  .royal-logo-halo,
+  .royal-star,
+  #tilt-card {
+    animation: none !important;
+  }
+}
+
     /* =========================================
    MOBILE VIP GOOGLE MAPS BUTTON
    ========================================= */
@@ -2603,29 +2644,30 @@ const AMS_PERFORMANCE = (() => {
     level = 'medium';
   }
 
-  const settings = {
-    high: {
-      fps: 60,
-      ambient: 45,
-      burst: 110,
-      largeBurst: 18,
-      confetti: 85
-    },
-    medium: {
-      fps: 45,
-      ambient: 25,
-      burst: 65,
-      largeBurst: 10,
-      confetti: 40
-    },
-    low: {
-      fps: 30,
-      ambient: 12,
-      burst: 30,
-      largeBurst: 5,
-      confetti: 20
-    }
-  };
+  
+const settings = {
+  high: {
+    fps: 30,
+    ambient: 16,
+    burst: 40,
+    largeBurst: 6,
+    confetti: 30
+  },
+  medium: {
+    fps: 24,
+    ambient: 10,
+    burst: 24,
+    largeBurst: 4,
+    confetti: 18
+  },
+  low: {
+    fps: 18,
+    ambient: 5,
+    burst: 12,
+    largeBurst: 2,
+    confetti: 10
+  }
+};
 
   document.documentElement.classList.add(
     'perf-' + level
@@ -2723,24 +2765,40 @@ function triggerIceSparkleBurst() {
   }
 }
 
-    function triggerSilverConfetti() {
-      confettiActive = true;
-      confettiParticles = [];
-      const colors = ['#FFFFFF', '#E2E8F0', '#CBD5E1', '#94A3B8', '#7DD3FC', '#38BDF8'];
-      for (let i = 0; i < AMS_PERFORMANCE.confetti; i++) {
-        confettiParticles.push({
-          x: Math.random() * width,
-          y: Math.random() * -height * 0.8 - 20,
-          w: Math.random() * 8 + 4,
-          h: Math.random() * 5 + 3,
-          vx: (Math.random() - 0.5) * 2.2,
-          vy: Math.random() * 2.5 + 1.5,
-          rotation: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 6,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
-      }
-    }
+    
+let confettiTimer = null;
+
+function triggerSilverConfetti() {
+  confettiActive = true;
+  confettiParticles = [];
+
+  const colors = [
+    '#FFFFFF', '#E2E8F0', '#CBD5E1',
+    '#94A3B8', '#7DD3FC', '#38BDF8'
+  ];
+
+  for (let i = 0; i < AMS_PERFORMANCE.confetti; i++) {
+    confettiParticles.push({
+      x: Math.random() * width,
+      y: Math.random() * -height * 0.8 - 20,
+      w: Math.random() * 6 + 3,
+      h: Math.random() * 4 + 2,
+      vx: (Math.random() - 0.5) * 1.5,
+      vy: Math.random() * 2 + 1,
+      rotation: Math.random() * 360,
+      vRot: (Math.random() - 0.5) * 3,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+
+  clearTimeout(confettiTimer);
+
+  // หยุด Confetti หลังแสดง 4 วินาที
+  confettiTimer = setTimeout(() => {
+    confettiActive = false;
+    confettiParticles = [];
+  }, 4000);
+}
 
     function drawFX() {
   ctx.clearRect(0, 0, width, height);
