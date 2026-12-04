@@ -3209,5 +3209,61 @@ script.src = GAS_API_URL + '?' + params.toString();
 document.body.appendChild(script);
     });
   </script>
+
+  <script>
+(function () {
+  const ua = navigator.userAgent || "";
+  const isLine = /Line\//i.test(ua);
+  if (!isLine) return;
+
+  const isAndroid = /Android/i.test(ua);
+
+  const box = document.createElement("div");
+  box.style.cssText = `
+    position:fixed; inset:0; z-index:999999;
+    background:#0f172a; color:white;
+    display:flex; align-items:center; justify-content:center;
+    padding:25px; text-align:center; font-family:Arial,sans-serif;
+  `;
+
+  box.innerHTML = `
+    <div style="max-width:360px">
+      <h2 style="font-size:22px;margin-bottom:15px">
+        กรุณาเปิดผ่านเบราว์เซอร์
+      </h2>
+      <p style="line-height:1.7;color:#cbd5e1">
+        เพื่อให้การแสดงผลคำเชิญสมบูรณ์ที่สุด
+        กรุณาเปิดผ่าน Chrome หรือ Safari
+      </p>
+      <button id="openExternal" style="
+        margin-top:20px;padding:14px 25px;
+        border:0;border-radius:12px;
+        background:#38bdf8;color:#082f49;
+        font-weight:bold;font-size:16px;
+      ">
+        ${isAndroid ? "เปิดด้วย Chrome" : "วิธีเปิดด้วย Safari"}
+      </button>
+      <p style="font-size:13px;color:#94a3b8;margin-top:18px">
+        ${isAndroid
+          ? "หากไม่เปิดอัตโนมัติ ให้กดเมนู ⋯ แล้วเลือกเปิดด้วยเบราว์เซอร์"
+          : "กดเมนู ⋯ มุมบน แล้วเลือก Open in Safari"}
+      </p>
+    </div>
+  `;
+
+  document.body.appendChild(box);
+
+  document.getElementById("openExternal").onclick = function () {
+    if (isAndroid) {
+      const url = location.href;
+      const intentUrl = url.replace(/^https?:\/\//, "intent://")
+        + "#Intent;scheme=https;package=com.android.chrome;end";
+      location.href = intentUrl;
+    }
+  };
+})();
+</script>
+
+  
 </body>
 </html>
