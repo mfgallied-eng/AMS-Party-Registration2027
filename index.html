@@ -3241,13 +3241,14 @@ document.body.appendChild(script);
         background:#38bdf8;color:#082f49;
         font-weight:bold;font-size:16px;
       ">
-        ${isAndroid ? "เปิดด้วย Chrome" : "วิธีเปิดด้วย Safari"}
-      </button>
-      <p style="font-size:13px;color:#94a3b8;margin-top:18px">
-        ${isAndroid
-          ? "หากไม่เปิดอัตโนมัติ ให้กดเมนู ⋯ แล้วเลือกเปิดด้วยเบราว์เซอร์"
-          : "กดเมนู ⋯ มุมบน แล้วเลือก Open in Safari"}
-      </p>
+  ${isAndroid ? "เปิดด้วย Chrome" : "เปิดด้วย Safari"}
+</button>
+
+<p style="font-size:13px;color:#94a3b8;margin-top:18px">
+  ${isAndroid
+    ? "กำลังเปิด Chrome กรุณารอสักครู่"
+    : "กำลังเปิด Safari กรุณารอสักครู่"}
+</p>
     </div>
   `;
 
