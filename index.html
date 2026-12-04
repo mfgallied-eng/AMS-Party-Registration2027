@@ -3252,15 +3252,20 @@ document.body.appendChild(script);
   `;
 
   document.body.appendChild(box);
+document.getElementById("openExternal").onclick = function () {
+  const url = location.href;
 
-  document.getElementById("openExternal").onclick = function () {
-    if (isAndroid) {
-      const url = location.href;
-      const intentUrl = url.replace(/^https?:\/\//, "intent://")
-        + "#Intent;scheme=https;package=com.android.chrome;end";
-      location.href = intentUrl;
-    }
-  };
+  if (isAndroid) {
+    const intentUrl = "intent://" +
+      url.replace(/^https?:\/\//, "") +
+      "#Intent;scheme=https;package=com.android.chrome;end";
+
+    window.location.href = intentUrl;
+
+  } else {
+    alert("กรุณากดเมนู ⋯ แล้วเลือก Open in Safari");
+  }
+};
 })();
 </script>
 
