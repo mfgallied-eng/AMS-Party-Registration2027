@@ -1996,6 +1996,40 @@ html.perf-low #tilt-card {
   }
 }
 
+    
+/* =========================================================
+   AMS PAGE 4 — RESPONSIVE FIXED VIEWPORT HEIGHT
+   CONFIRMATION CARD = 80% OF SCREEN ON ALL DEVICES
+   ========================================================= */
+
+#page-4 {
+  display: flex;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box;
+}
+
+#page-4 .confirmation-card {
+  box-sizing: border-box !important;
+
+  /* Fallback */
+  height: 80vh !important;
+  min-height: 80vh !important;
+  max-height: 80vh !important;
+
+  /* Dynamic viewport — mobile browser support */
+  height: 80dvh !important;
+  min-height: 80dvh !important;
+  max-height: 80dvh !important;
+
+  width: 100% !important;
+  flex-shrink: 0 !important;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
