@@ -3362,7 +3362,7 @@ async function saveConfirmationImage() {
       }
     });
 
-    if (button) button.style.display = "";
+    if (button) button.style.visibility = "";
 
     canvas.toBlob(async (blob) => {
       if (!blob) {
@@ -3410,7 +3410,7 @@ async function saveConfirmationImage() {
     alert("ไม่สามารถบันทึกภาพได้ กรุณาลองใหม่");
 
   } finally {
-    if (button) button.style.display = "";
+    if (button) button.style.visibility = "";
   }
 }
   </script>
