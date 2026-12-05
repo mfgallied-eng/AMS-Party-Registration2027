@@ -3304,7 +3304,7 @@ async function saveConfirmationImage() {
   const button = target.querySelector(".confirmation-button");
 
   try {
-    if (button) button.style.display = "none";
+    if (button) button.style.visibility = "hidden";
 
     if (document.fonts?.ready) {
       await document.fonts.ready;
@@ -3333,7 +3333,7 @@ async function saveConfirmationImage() {
         const saveBtn = card.querySelector(".confirmation-button");
         if (saveBtn) saveBtn.style.display = "none";
 
-        // VIP ticket
+                // VIP ticket
         const ticket = card.querySelector(".confirmation-ticket");
 
         if (ticket) {
@@ -3345,20 +3345,20 @@ async function saveConfirmationImage() {
           ticket.style.paddingBottom = "16px";
         }
 
-        // Confirmed label
-        card.querySelectorAll("*").forEach(el => {
-          el.style.animation = "none";
+        // Confirmed label - ขยับขึ้น 12px เฉพาะตอนบันทึกภาพ
+        if (ticket) {
+          const status = [...ticket.querySelectorAll("div")]
+            .find(el => el.textContent.trim() === "CONFIRMED");
 
-          if (
-            el.children.length === 0 &&
-            el.textContent.trim() === "CONFIRMED"
-          ) {
-            el.style.position = "static";
-            el.style.transform = "none";
-            el.style.marginTop = "4px";
-            el.style.marginBottom = "8px";
+          if (status) {
+            status.style.setProperty("transform", "translateY(-12px)", "important");
+            status.style.setProperty("position", "relative", "important");
+            status.style.setProperty("margin-top", "0px", "important");
+            status.style.setProperty("margin-bottom", "0px", "important");
           }
-        });
+        }
+
+        // ปิด onclone
       }
     });
 
