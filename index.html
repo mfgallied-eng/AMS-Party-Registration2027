@@ -2082,6 +2082,81 @@ body {
   text-size-adjust: 100%;
 }
 
+    
+/* =========================================
+   FIX: FULL VIP REGISTRATION IMAGE
+   SHOW NAME + POSITION + COMPANY
+   ========================================= */
+
+#page-4 .confirmation-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+#page-4 .confirmation-ticket {
+  height: auto !important;
+  min-height: 150px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 22px 18px !important;
+  margin-bottom: 14px !important;
+}
+
+#page-4 #display-guest-name {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.5 !important;
+  font-size: 23px !important;
+  color: #FFFFFF !important;
+}
+
+#page-4 #display-guest-position {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.5 !important;
+  font-size: 16px !important;
+  color: #DBEAFE !important;
+  margin-top: 8px !important;
+}
+
+#page-4 #display-guest-company {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.5 !important;
+  font-size: 18px !important;
+  color: #7DD3FC !important;
+  margin-top: 8px !important;
+}
+
+@media (max-width: 480px) {
+  #page-4 #display-guest-name {
+    font-size: 19px !important;
+  }
+
+  #page-4 #display-guest-position {
+    font-size: 14px !important;
+  }
+
+  #page-4 #display-guest-company {
+    font-size: 15px !important;
+  }
+}
+
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
@@ -3212,6 +3287,7 @@ document.body.appendChild(script);
     });
 
     
+
 async function saveConfirmationImage() {
   const target = document.getElementById("confirmationPage");
 
@@ -3221,7 +3297,7 @@ async function saveConfirmationImage() {
   }
 
   if (typeof html2canvas === "undefined") {
-    alert("โหลดระบบบันทึกภาพไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ");
+    alert("โหลดระบบบันทึกภาพไม่สำเร็จ");
     return;
   }
 
@@ -3230,28 +3306,58 @@ async function saveConfirmationImage() {
   try {
     if (button) button.style.visibility = "hidden";
 
-    const canvas = await html2canvas(target, {
-  scale: 2,
-  useCORS: true,
-  backgroundColor: "#ffffff",
-  scrollX: 0,
-  scrollY: 0,
-  windowWidth: target.scrollWidth,
-  windowHeight: target.scrollHeight,
-  onclone: (clonedDoc) => {
-    const card = clonedDoc.getElementById("confirmationPage");
-    if (card) {
-      card.style.transform = "none";
-      card.style.animation = "none";
+    // Wait for fonts to finish loading
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
     }
-  }
-});
+
+    const canvas = await html2canvas(target, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#0D2858",
+      scrollX: 0,
+      scrollY: 0,
+
+      windowWidth: target.scrollWidth,
+      windowHeight: target.scrollHeight,
+
+      onclone: (clonedDoc) => {
+        const card = clonedDoc.getElementById("confirmationPage");
+
+        if (card) {
+          // Remove all height restrictions
+          card.style.height = "auto";
+          card.style.minHeight = "0";
+          card.style.maxHeight = "none";
+
+          // Allow all content to appear
+          card.style.overflow = "visible";
+          card.style.boxSizing = "border-box";
+
+          // Disable animation and transform
+          card.style.transform = "none";
+          card.style.animation = "none";
+
+          // Preserve complete content
+          card.style.display = "block";
+
+          // Hide save button in image
+          const saveBtn = card.querySelector(
+            ".confirmation-button"
+          );
+
+          if (saveBtn) {
+            saveBtn.style.display = "none";
+          }
+        }
+      }
+    });
 
     if (button) button.style.visibility = "";
 
     canvas.toBlob(async (blob) => {
       if (!blob) {
-        alert("ไม่สามารถสร้างไฟล์ภาพได้ กรุณาลองใหม่");
+        alert("ไม่สามารถสร้างภาพได้");
         return;
       }
 
@@ -3262,7 +3368,10 @@ async function saveConfirmationImage() {
       );
 
       try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        if (
+          navigator.canShare &&
+          navigator.canShare({ files: [file] })
+        ) {
           await navigator.share({
             files: [file],
             title: "AMS Registration Confirmation"
@@ -3270,25 +3379,32 @@ async function saveConfirmationImage() {
         } else {
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
+
           link.href = url;
           link.download = file.name;
+
           document.body.appendChild(link);
           link.click();
           link.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          setTimeout(() => {
+            URL.revokeObjectURL(url);
+          }, 1000);
         }
       } catch (error) {
         if (error.name !== "AbortError") {
           console.error(error);
-          alert("ไม่สามารถแชร์หรือบันทึกภาพได้ กรุณาลองใหม่");
+          alert("ไม่สามารถบันทึกภาพได้");
         }
       }
     }, "image/png");
 
   } catch (error) {
-    if (button) button.style.visibility = "";
     console.error(error);
     alert("ไม่สามารถบันทึกภาพได้ กรุณาลองใหม่");
+
+  } finally {
+    if (button) button.style.visibility = "";
   }
 }
 
