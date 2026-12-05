@@ -1388,10 +1388,12 @@ height: auto;
    ========================================================= */
 
 #page-4 {
-  padding: 14px !important;
-  overflow: hidden !important;
-  justify-content: center;
+  padding: 20px 14px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  justify-content: flex-start !important;
   align-items: center;
+  box-sizing: border-box;
   background:
     radial-gradient(ellipse at 15% 15%, rgba(96,165,250,.20), transparent 42%),
     radial-gradient(ellipse at 85% 85%, rgba(191,219,254,.18), transparent 45%);
@@ -1401,9 +1403,10 @@ height: auto;
   position: relative;
   width: 100%;
   max-width: 400px;
-  max-height: calc(100dvh - 28px);
+  max-height: none;
   padding: clamp(16px, 3vh, 25px) 23px;
-  overflow: hidden;
+  overflow: visible;
+  margin: auto 0;
 
   display: flex;
   flex-direction: column;
