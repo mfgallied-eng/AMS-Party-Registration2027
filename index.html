@@ -3286,7 +3286,7 @@ script.src = GAS_API_URL + '?' + params.toString();
 document.body.appendChild(script);
     });
 
-    
+  
 
 async function saveConfirmationImage() {
   const target = document.getElementById("confirmationPage");
@@ -3304,10 +3304,9 @@ async function saveConfirmationImage() {
   const button = target.querySelector(".confirmation-button");
 
   try {
-    if (button) button.style.visibility = "hidden";
+    if (button) button.style.display = "none";
 
-    // Wait for fonts to finish loading
-    if (document.fonts && document.fonts.ready) {
+    if (document.fonts?.ready) {
       await document.fonts.ready;
     }
 
@@ -3318,42 +3317,52 @@ async function saveConfirmationImage() {
       scrollX: 0,
       scrollY: 0,
 
-      windowWidth: target.scrollWidth,
-      windowHeight: target.scrollHeight,
-
       onclone: (clonedDoc) => {
         const card = clonedDoc.getElementById("confirmationPage");
+        if (!card) return;
 
-        if (card) {
-          // Remove all height restrictions
-          card.style.height = "auto";
-          card.style.minHeight = "0";
-          card.style.maxHeight = "none";
+        // Main card
+        card.style.height = "auto";
+        card.style.minHeight = "0";
+        card.style.maxHeight = "none";
+        card.style.overflow = "visible";
+        card.style.boxSizing = "border-box";
+        card.style.transform = "none";
 
-          // Allow all content to appear
-          card.style.overflow = "visible";
-          card.style.boxSizing = "border-box";
+        // Hide save button
+        const saveBtn = card.querySelector(".confirmation-button");
+        if (saveBtn) saveBtn.style.display = "none";
 
-          // Disable animation and transform
-          card.style.transform = "none";
-          card.style.animation = "none";
+        // VIP ticket
+        const ticket = card.querySelector(".confirmation-ticket");
 
-          // Preserve complete content
-          card.style.display = "block";
-
-          // Hide save button in image
-          const saveBtn = card.querySelector(
-            ".confirmation-button"
-          );
-
-          if (saveBtn) {
-            saveBtn.style.display = "none";
-          }
+        if (ticket) {
+          ticket.style.height = "auto";
+          ticket.style.minHeight = "0";
+          ticket.style.maxHeight = "none";
+          ticket.style.overflow = "visible";
+          ticket.style.flexShrink = "0";
+          ticket.style.paddingBottom = "16px";
         }
+
+        // Confirmed label
+        card.querySelectorAll("*").forEach(el => {
+          el.style.animation = "none";
+
+          if (
+            el.children.length === 0 &&
+            el.textContent.trim() === "CONFIRMED"
+          ) {
+            el.style.position = "static";
+            el.style.transform = "none";
+            el.style.marginTop = "4px";
+            el.style.marginBottom = "8px";
+          }
+        });
       }
     });
 
-    if (button) button.style.visibility = "";
+    if (button) button.style.display = "";
 
     canvas.toBlob(async (blob) => {
       if (!blob) {
@@ -3382,14 +3391,11 @@ async function saveConfirmationImage() {
 
           link.href = url;
           link.download = file.name;
-
           document.body.appendChild(link);
           link.click();
           link.remove();
 
-          setTimeout(() => {
-            URL.revokeObjectURL(url);
-          }, 1000);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
       } catch (error) {
         if (error.name !== "AbortError") {
@@ -3404,10 +3410,9 @@ async function saveConfirmationImage() {
     alert("ไม่สามารถบันทึกภาพได้ กรุณาลองใหม่");
 
   } finally {
-    if (button) button.style.visibility = "";
+    if (button) button.style.display = "";
   }
 }
-
   </script>
 
   <script>
