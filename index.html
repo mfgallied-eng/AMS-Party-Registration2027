@@ -2697,12 +2697,30 @@ body {
       </p>
       </div>
 
+      </div>
+
+      <!-- Save Confirmation Image -->
+      <button type="button"
+              onclick="saveConfirmationImage()"
+              class="confirmation-button w-full py-3.5 px-5 rounded-xl
+                     font-semibold text-xs tracking-[0.18em]
+                     flex items-center justify-center gap-2 relative z-10">
+
+        <svg class="w-4 h-4" fill="none" stroke="currentColor"
+             stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v4h14v-4"/>
+        </svg>
+
+        SAVE IMAGE
+      </button>
+
     </div>
 
-      <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-        ขอบคุณที่ร่วมเป็นส่วนหนึ่งของค่ำคืนสุดพิเศษ
-      </p>
-    </div>
+    <p class="text-xs text-white mt-2 leading-relaxed font-medium
+          drop-shadow-[0_0_5px_rgba(255,255,255,0.35)]">
+  ขอบคุณที่ร่วมเป็นส่วนหนึ่งของค่ำคืนสุดพิเศษ
+</p>
 
     <!-- Closing Message -->
     <p class="text-[9px] tracking-[0.16em] font-semibold
@@ -2715,33 +2733,16 @@ body {
                   from-transparent via-slate-400 to-transparent mx-auto mb-3">
       </div>
 
-      <p class="text-[10px] tracking-[0.16em]
-                text-slate-500 font-semibold">
-        AMS • ALLIED MANUFACTURING SERVICE
-      </p>
+      <p class="text-[10px] tracking-[0.16em] font-bold
+          text-blue-100
+          drop-shadow-[0_0_2px_rgba(255,255,255,1)]
+          [text-shadow:0_0_5px_rgba(255,255,255,0.9),0_0_10px_rgba(147,197,253,0.8)]">
+  AMS • ALLIED MANUFACTURING SERVICE
+</p>
     </div>
 
-    
-<!-- Save Confirmation Image -->
-<button type="button"
-        onclick="saveConfirmationImage()"
-        class="confirmation-button w-full py-3.5 px-5 rounded-xl
-               font-semibold text-xs tracking-[0.18em]
-               flex items-center justify-center gap-2 relative z-10">
-
-  <svg class="w-4 h-4" fill="none" stroke="currentColor"
-       stroke-width="2" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round"
-          d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v4h14v-4"/>
-  </svg>
-
-  SAVE IMAGE
-</button>
-
-
-  </div>
-</section>
-  </main>
+  </section>
+</main>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
 
@@ -3425,33 +3426,58 @@ if (dot) dot.style.setProperty("display", "none", "important");
         { type: "image/png" }
       );
 
-      try {
-        if (
-          navigator.canShare &&
-          navigator.canShare({ files: [file] })
-        ) {
-          await navigator.share({
-            files: [file],
-            title: "AMS Registration Confirmation"
-          });
-        } else {
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement("a");
+     
+try {
+  const isAndroid = /Android/i.test(navigator.userAgent);
 
-          link.href = url;
-          link.download = file.name;
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
+  if (isAndroid) {
+    // Android: ดาวน์โหลดไฟล์ภาพโดยตรง
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
 
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error(error);
-          alert("ไม่สามารถบันทึกภาพได้");
-        }
-      }
+    link.href = url;
+    link.download = "AMS-Registration-Confirmation.png";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 10000);
+
+  } else if (
+    navigator.canShare &&
+    navigator.canShare({ files: [file] })
+  ) {
+    // iOS: ใช้ระบบแชร์ไฟล์เหมือนเดิม
+    await navigator.share({
+      files: [file],
+      title: "AMS Registration Confirmation"
+    });
+
+  } else {
+    // อุปกรณ์อื่น: ดาวน์โหลดภาพ
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = file.name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+} catch (error) {
+  if (error.name !== "AbortError") {
+    console.error(error);
+    alert("ไม่สามารถบันทึกภาพได้");
+  }
+}
     }, "image/png");
 
   } catch (error) {
