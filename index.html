@@ -2200,6 +2200,116 @@ body {
   opacity: 0.35 !important;
 }
 
+    /* =====================================================
+   AMS SCHEDULE IMAGE POPUP
+===================================================== */
+
+#ams-schedule-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 12, 35, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#ams-schedule-popup.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ams-schedule-popup-content {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  max-height: 92dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: amsPopupZoom 0.45s ease;
+}
+
+.ams-schedule-popup-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 88dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.55);
+}
+
+.ams-schedule-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #12336b;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+
+.ams-schedule-close:hover {
+  background: #dbeafe;
+  transform: scale(1.06);
+}
+
+@keyframes amsPopupZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #ams-schedule-popup {
+    padding: 14px;
+  }
+
+  .ams-schedule-popup-content {
+    max-width: 100%;
+  }
+
+  .ams-schedule-popup-content img {
+    max-width: 100%;
+    max-height: 86dvh;
+    border-radius: 10px;
+  }
+
+  .ams-schedule-close {
+    top: -12px;
+    right: -5px;
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+}
+    
   </style>
 </head>
 <body class="bg-luxury-navy relative overflow-hidden">
@@ -2743,6 +2853,30 @@ body {
 
   </section>
 </main>
+  <!-- =====================================================
+     AMS SCHEDULE POPUP
+===================================================== -->
+
+<div id="ams-schedule-popup">
+
+  <div class="ams-schedule-popup-content">
+
+    <button
+      type="button"
+      class="ams-schedule-close"
+      onclick="closeSchedulePopup()"
+      aria-label="Close popup">
+      &times;
+    </button>
+
+    <img
+      src="https://www.alliedmfg.co.th/wp-content/uploads/2026/12/2bb26c4c-49e7-4aff-b279-305bbbef31c6.png"
+      alt="AMS New Year Party 2027 Schedule"
+    >
+
+  </div>
+
+</div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script>
 
@@ -3544,8 +3678,35 @@ document.getElementById("openExternal").onclick = function () {
 };
 })();
 </script>
-  
 
+  <!-- =====================================================
+     AMS SCHEDULE POPUP CONTROL
+===================================================== -->
+
+<script>
+function closeSchedulePopup() {
+  const popup = document.getElementById('ams-schedule-popup');
+
+  if (popup) {
+    popup.classList.add('is-hidden');
+  }
+}
+
+// Close when clicking outside the image
+document.getElementById('ams-schedule-popup')
+  .addEventListener('click', function(event) {
+    if (event.target === this) {
+      closeSchedulePopup();
+    }
+  });
+
+// Close with ESC key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeSchedulePopup();
+  }
+});
+</script>
   
 </body>
 </html>
